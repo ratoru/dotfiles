@@ -27,6 +27,7 @@ require 'filetype'
 -- [[ Basic Keymaps ]]
 require 'keymaps'
 require 'commands'
+require 'rex-resume'
 
 -- [[ Plugin hooks ]]
 -- Must be defined before the first `vim.pack.add()` so they also fire when
