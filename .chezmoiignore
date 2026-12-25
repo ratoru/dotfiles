@@ -3,9 +3,6 @@ README.md
 **/.DS_Store
 **/github-copilot/hosts.json
 **/imgs
-**/zed/conversations
-**/zed/embeddings
-**/zed/prompts
 **/karabiner/automatic_backups
 **/karabiner/node_modules
 Brewfile
