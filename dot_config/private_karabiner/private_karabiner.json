@@ -24,6 +24,18 @@
                 "to": [
                   {
                     "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "set_variable": {
                       "name": "action_layer",
                       "value": 1
                     }
@@ -40,60 +52,6 @@
                 "to_if_alone": [
                   {
                     "key_code": "escape"
-                  }
-                ],
-                "type": "basic"
-              }
-            ]
-          },
-          {
-            "description": "Power Caps Lock",
-            "manipulators": [
-              {
-                "description": "Tap -> Escape, Hold -> Left Control",
-                "from": {
-                  "key_code": "caps_lock",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "key_code": "left_control"
-                  }
-                ],
-                "to_if_alone": [
-                  {
-                    "key_code": "escape"
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 0
                   }
                 ],
                 "type": "basic"
@@ -127,97 +85,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -228,7 +96,7 @@
             "description": "Action Layer sublayer \"w\"",
             "manipulators": [
               {
-                "description": "Toggle Layer sublayer w",
+                "description": "Toggle sublayer w",
                 "type": "basic",
                 "from": {
                   "key_code": "w",
@@ -238,117 +106,49 @@
                     ]
                   }
                 },
-                "to_after_key_up": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_w",
-                      "value": 0
-                    }
-                  }
-                ],
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_w",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "w"
                     }
                   }
                 ],
+                "to_if_held_down": [
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "Window\n;  Hide\nY  Previous Display\nO  Next Display\nU  Previous Tab\nI  Next Tab\nK  Top Half\nJ  Bottom Half\nH  Left Half\nL  Right Half\nF  Maximize\nG  Almost Maximize\nN  Next Window\n[  Back\n]  Forward\nM  First Third\n,  Center Third\n.  Last Third"
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  }
+                ],
+                "parameters": {
+                  "basic.to_if_held_down_threshold_milliseconds": 400
+                },
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
                     "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "action_sublayer",
+                    "value": 0
                   }
                 ]
               },
@@ -374,8 +174,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -385,7 +185,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/previous-display"
                   }
                 ],
-                "description": "Window: previous-display",
+                "description": "Window: Previous Display",
                 "type": "basic",
                 "from": {
                   "key_code": "y",
@@ -398,8 +198,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -409,7 +209,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/next-display"
                   }
                 ],
-                "description": "Window: next-display",
+                "description": "Window: Next Display",
                 "type": "basic",
                 "from": {
                   "key_code": "o",
@@ -422,8 +222,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -450,8 +250,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -477,8 +277,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -488,7 +288,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/top-half"
                   }
                 ],
-                "description": "Window: top-half",
+                "description": "Window: Top Half",
                 "type": "basic",
                 "from": {
                   "key_code": "k",
@@ -501,8 +301,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -512,7 +312,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/bottom-half"
                   }
                 ],
-                "description": "Window: bottom-half",
+                "description": "Window: Bottom Half",
                 "type": "basic",
                 "from": {
                   "key_code": "j",
@@ -525,8 +325,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -536,7 +336,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/left-half"
                   }
                 ],
-                "description": "Window: left-half",
+                "description": "Window: Left Half",
                 "type": "basic",
                 "from": {
                   "key_code": "h",
@@ -549,8 +349,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -560,7 +360,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/right-half"
                   }
                 ],
-                "description": "Window: right-half",
+                "description": "Window: Right Half",
                 "type": "basic",
                 "from": {
                   "key_code": "l",
@@ -573,8 +373,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -584,7 +384,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/maximize"
                   }
                 ],
-                "description": "Window: maximize",
+                "description": "Window: Maximize",
                 "type": "basic",
                 "from": {
                   "key_code": "f",
@@ -597,8 +397,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -608,7 +408,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/almost-maximize"
                   }
                 ],
-                "description": "Window: almost-maximize",
+                "description": "Window: Almost Maximize",
                 "type": "basic",
                 "from": {
                   "key_code": "g",
@@ -621,8 +421,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -648,8 +448,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -675,8 +475,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -702,8 +502,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -713,7 +513,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/first-third"
                   }
                 ],
-                "description": "Window: first-third",
+                "description": "Window: First Third",
                 "type": "basic",
                 "from": {
                   "key_code": "m",
@@ -726,8 +526,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -737,7 +537,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/center-third"
                   }
                 ],
-                "description": "Window: center-third",
+                "description": "Window: Center Third",
                 "type": "basic",
                 "from": {
                   "key_code": "comma",
@@ -750,8 +550,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               },
@@ -761,7 +561,7 @@
                     "shell_command": "open -g raycast://extensions/raycast/window-management/last-third"
                   }
                 ],
-                "description": "Window: last-third",
+                "description": "Window: Last Third",
                 "type": "basic",
                 "from": {
                   "key_code": "period",
@@ -774,8 +574,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "w"
                   }
                 ]
               }
@@ -785,7 +585,7 @@
             "description": "Action Layer sublayer \"e\"",
             "manipulators": [
               {
-                "description": "Toggle Layer sublayer e",
+                "description": "Toggle sublayer e",
                 "type": "basic",
                 "from": {
                   "key_code": "e",
@@ -795,117 +595,49 @@
                     ]
                   }
                 },
-                "to_after_key_up": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_e",
-                      "value": 0
-                    }
-                  }
-                ],
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_e",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "e"
                     }
                   }
                 ],
+                "to_if_held_down": [
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "System\nU  Volume Up\nJ  Volume Down\nI  Brightness Up\nK  Brightness Down\nL  Lock Screen\nP  Play/Pause\n;  Next Track\nV  Voice\nT  Toggle Appearance\nM  Mute Microphone\nD  Do Not Disturb"
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  }
+                ],
+                "parameters": {
+                  "basic.to_if_held_down_threshold_milliseconds": 400
+                },
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
                     "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "action_sublayer",
+                    "value": 0
                   }
                 ]
               },
@@ -915,6 +647,7 @@
                     "key_code": "volume_increment"
                   }
                 ],
+                "description": "System: Volume Up",
                 "type": "basic",
                 "from": {
                   "key_code": "u",
@@ -927,8 +660,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
@@ -938,6 +671,7 @@
                     "key_code": "volume_decrement"
                   }
                 ],
+                "description": "System: Volume Down",
                 "type": "basic",
                 "from": {
                   "key_code": "j",
@@ -950,8 +684,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
@@ -961,6 +695,7 @@
                     "key_code": "display_brightness_increment"
                   }
                 ],
+                "description": "System: Brightness Up",
                 "type": "basic",
                 "from": {
                   "key_code": "i",
@@ -973,8 +708,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
@@ -984,6 +719,7 @@
                     "key_code": "display_brightness_decrement"
                   }
                 ],
+                "description": "System: Brightness Down",
                 "type": "basic",
                 "from": {
                   "key_code": "k",
@@ -996,8 +732,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
@@ -1024,8 +760,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
@@ -1035,6 +771,7 @@
                     "key_code": "play_or_pause"
                   }
                 ],
+                "description": "System: Play/Pause",
                 "type": "basic",
                 "from": {
                   "key_code": "p",
@@ -1047,17 +784,18 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "key_code": "fastforward"
+                    "consumer_key_code": "scan_next_track"
                   }
                 ],
+                "description": "System: Next Track",
                 "type": "basic",
                 "from": {
                   "key_code": "semicolon",
@@ -1070,8 +808,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
@@ -1084,6 +822,7 @@
                     ]
                   }
                 ],
+                "description": "System: Voice",
                 "type": "basic",
                 "from": {
                   "key_code": "v",
@@ -1096,8 +835,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
@@ -1107,7 +846,7 @@
                     "shell_command": "open raycast://extensions/raycast/system/toggle-system-appearance"
                   }
                 ],
-                "description": "Open raycast://extensions/raycast/system/toggle-system-appearance",
+                "description": "System: Toggle Appearance",
                 "type": "basic",
                 "from": {
                   "key_code": "t",
@@ -1120,8 +859,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
@@ -1144,15 +883,15 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "key_code": "do_not_disturb"
+                    "generic_desktop": "do_not_disturb"
                   }
                 ],
                 "description": "System: Do Not Disturb",
@@ -1168,8 +907,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "e"
                   }
                 ]
               }
@@ -1179,7 +918,7 @@
             "description": "Action Layer sublayer \"c\"",
             "manipulators": [
               {
-                "description": "Toggle Layer sublayer c",
+                "description": "Toggle sublayer c",
                 "type": "basic",
                 "from": {
                   "key_code": "c",
@@ -1189,117 +928,49 @@
                     ]
                   }
                 },
-                "to_after_key_up": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_c",
-                      "value": 0
-                    }
-                  }
-                ],
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_c",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "c"
                     }
                   }
                 ],
+                "to_if_held_down": [
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "Music\nP  Play/Pause\nN  Next Track\nB  Previous Track"
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  }
+                ],
+                "parameters": {
+                  "basic.to_if_held_down_threshold_milliseconds": 400
+                },
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
                     "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "action_sublayer",
+                    "value": 0
                   }
                 ]
               },
@@ -1322,8 +993,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "c"
                   }
                 ]
               },
@@ -1346,8 +1017,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "c"
                   }
                 ]
               },
@@ -1370,8 +1041,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "c"
                   }
                 ]
               }
@@ -1403,97 +1074,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -1526,97 +1107,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -1649,97 +1140,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -1772,97 +1173,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -1895,97 +1206,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -2018,97 +1239,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -2141,97 +1272,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -2242,7 +1283,7 @@
             "description": "Action Layer sublayer \"p\"",
             "manipulators": [
               {
-                "description": "Toggle Layer sublayer p",
+                "description": "Toggle sublayer p",
                 "type": "basic",
                 "from": {
                   "key_code": "p",
@@ -2252,117 +1293,49 @@
                     ]
                   }
                 },
-                "to_after_key_up": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_p",
-                      "value": 0
-                    }
-                  }
-                ],
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_p",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "p"
                     }
                   }
                 ],
+                "to_if_held_down": [
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "Presentify\nA  Annotate Screen\nD  Annotate Without Controls\nF  Highlight Cursor\nS  Spotlight Cursor"
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  }
+                ],
+                "parameters": {
+                  "basic.to_if_held_down_threshold_milliseconds": 400
+                },
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
                     "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "action_sublayer",
+                    "value": 0
                   }
                 ]
               },
@@ -2390,8 +1363,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "p"
                   }
                 ]
               },
@@ -2419,8 +1392,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "p"
                   }
                 ]
               },
@@ -2448,8 +1421,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "p"
                   }
                 ]
               },
@@ -2477,8 +1450,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "p"
                   }
                 ]
               }
@@ -2510,97 +1483,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -2633,97 +1516,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -2756,97 +1549,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -2879,97 +1582,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -3007,97 +1620,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -3135,97 +1658,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -3264,97 +1697,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_spacebar",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_w",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_e",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_c",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_j",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_k",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_i",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_l",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_h",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_y",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_semicolon",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_p",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_f",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_d",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_s",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_a",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_m",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_comma",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_v",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -3365,7 +1708,7 @@
             "description": "Action Layer sticky sublayer \"b\"",
             "manipulators": [
               {
-                "description": "Toggle Sticky Layer sublayer b",
+                "description": "Toggle sticky sublayer b",
                 "type": "basic",
                 "from": {
                   "key_code": "b",
@@ -3378,32 +1721,18 @@
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "b"
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "Browse\nC  Google Calendar\nE  Gmail\nG  GitHub\nL  LeetCode\nT  Monkeytype"
                     }
                   }
                 ],
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
@@ -3411,7 +1740,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_b",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -3423,12 +1752,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_b",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open https://calendar.google.com/calendar/u/0/r/week",
+                "description": "Google Calendar",
                 "type": "basic",
                 "from": {
                   "key_code": "c",
@@ -3441,8 +1776,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "b"
                   }
                 ]
               },
@@ -3453,12 +1788,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_b",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open https://gmail.com",
+                "description": "Gmail",
                 "type": "basic",
                 "from": {
                   "key_code": "e",
@@ -3471,8 +1812,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "b"
                   }
                 ]
               },
@@ -3483,12 +1824,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_b",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open https://github.com",
+                "description": "GitHub",
                 "type": "basic",
                 "from": {
                   "key_code": "g",
@@ -3501,8 +1848,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "b"
                   }
                 ]
               },
@@ -3513,12 +1860,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_b",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open https://leetcode.com/problemset/",
+                "description": "LeetCode",
                 "type": "basic",
                 "from": {
                   "key_code": "l",
@@ -3531,8 +1884,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "b"
                   }
                 ]
               },
@@ -3543,12 +1896,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_b",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open https://monkeytype.com",
+                "description": "Monkeytype",
                 "type": "basic",
                 "from": {
                   "key_code": "t",
@@ -3561,278 +1920,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: spacebar",
-                "type": "basic",
-                "from": {
-                  "key_code": "spacebar",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: escape",
-                "type": "basic",
-                "from": {
-                  "key_code": "escape",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: caps_lock",
-                "type": "basic",
-                "from": {
-                  "key_code": "caps_lock",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: tab",
-                "type": "basic",
-                "from": {
-                  "key_code": "tab",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: delete_or_backspace",
-                "type": "basic",
-                "from": {
-                  "key_code": "delete_or_backspace",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: up_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "up_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: down_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "down_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: left_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "left_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: right_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "right_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: return_or_enter",
-                "type": "basic",
-                "from": {
-                  "key_code": "return_or_enter",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_b",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "b"
                   }
                 ]
               }
@@ -3842,7 +1931,7 @@
             "description": "Action Layer sticky sublayer \"g\"",
             "manipulators": [
               {
-                "description": "Toggle Sticky Layer sublayer g",
+                "description": "Toggle sticky sublayer g",
                 "type": "basic",
                 "from": {
                   "key_code": "g",
@@ -3855,32 +1944,18 @@
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "g"
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "GitHub\nH  homepage\nD  dotfiles\nK  qmk_userspace"
                     }
                   }
                 ],
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
@@ -3888,7 +1963,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_g",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -3900,12 +1975,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_g",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open https://github.com/ratoru/homepage",
+                "description": "homepage",
                 "type": "basic",
                 "from": {
                   "key_code": "h",
@@ -3918,8 +1999,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "g"
                   }
                 ]
               },
@@ -3930,12 +2011,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_g",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open https://github.com/ratoru/dotfiles",
+                "description": "dotfiles",
                 "type": "basic",
                 "from": {
                   "key_code": "d",
@@ -3948,8 +2035,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "g"
                   }
                 ]
               },
@@ -3960,12 +2047,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_g",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open https://github.com/ratoru/qmk_userspace",
+                "description": "qmk_userspace",
                 "type": "basic",
                 "from": {
                   "key_code": "k",
@@ -3978,278 +2071,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: spacebar",
-                "type": "basic",
-                "from": {
-                  "key_code": "spacebar",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: escape",
-                "type": "basic",
-                "from": {
-                  "key_code": "escape",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: caps_lock",
-                "type": "basic",
-                "from": {
-                  "key_code": "caps_lock",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: tab",
-                "type": "basic",
-                "from": {
-                  "key_code": "tab",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: delete_or_backspace",
-                "type": "basic",
-                "from": {
-                  "key_code": "delete_or_backspace",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: up_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "up_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: down_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "down_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: left_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "left_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: right_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "right_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: return_or_enter",
-                "type": "basic",
-                "from": {
-                  "key_code": "return_or_enter",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_g",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "g"
                   }
                 ]
               }
@@ -4259,7 +2082,7 @@
             "description": "Action Layer sticky sublayer \"n\"",
             "manipulators": [
               {
-                "description": "Toggle Sticky Layer sublayer n",
+                "description": "Toggle sticky sublayer n",
                 "type": "basic",
                 "from": {
                   "key_code": "n",
@@ -4272,32 +2095,18 @@
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "n"
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "Notes\nA  Create unique note, append clipboard\nD  Open daily note\nF  Find notes\nS  Search notes\nC  Contact note\nV  New note from clipboard"
                     }
                   }
                 ],
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
@@ -4305,7 +2114,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_n",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -4317,8 +2126,14 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_n",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
@@ -4335,8 +2150,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "n"
                   }
                 ]
               },
@@ -4347,8 +2162,14 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_n",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
@@ -4365,8 +2186,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "n"
                   }
                 ]
               },
@@ -4377,8 +2198,14 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_n",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
@@ -4395,8 +2222,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "n"
                   }
                 ]
               },
@@ -4407,8 +2234,14 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_n",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
@@ -4425,8 +2258,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "n"
                   }
                 ]
               },
@@ -4437,12 +2270,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_n",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open \"obsidian://open?vault=303fb300701cd23b&file=Categories%2FPeople%23Contact%20today\"",
+                "description": "Contact note",
                 "type": "basic",
                 "from": {
                   "key_code": "c",
@@ -4455,8 +2294,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "n"
                   }
                 ]
               },
@@ -4467,12 +2306,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_n",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open \"obsidian://new?vault=303fb300701cd23b&clipboard&append\"",
+                "description": "New note from clipboard",
                 "type": "basic",
                 "from": {
                   "key_code": "v",
@@ -4485,278 +2330,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: spacebar",
-                "type": "basic",
-                "from": {
-                  "key_code": "spacebar",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: escape",
-                "type": "basic",
-                "from": {
-                  "key_code": "escape",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: caps_lock",
-                "type": "basic",
-                "from": {
-                  "key_code": "caps_lock",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: tab",
-                "type": "basic",
-                "from": {
-                  "key_code": "tab",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: delete_or_backspace",
-                "type": "basic",
-                "from": {
-                  "key_code": "delete_or_backspace",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: up_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "up_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: down_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "down_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: left_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "left_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: right_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "right_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: return_or_enter",
-                "type": "basic",
-                "from": {
-                  "key_code": "return_or_enter",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_n",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "n"
                   }
                 ]
               }
@@ -4766,7 +2341,7 @@
             "description": "Action Layer sticky sublayer \"o\"",
             "manipulators": [
               {
-                "description": "Toggle Sticky Layer sublayer o",
+                "description": "Toggle sticky sublayer o",
                 "type": "basic",
                 "from": {
                   "key_code": "o",
@@ -4779,32 +2354,18 @@
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "o"
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "Open\n1  1Password\nA  Obsidian\nC  Calendar\nD  Linear\nE  Claude\nF  Default browser\nI  Messages\nM  Spotify\nN  Notion\nS  Slack\nT  Rex\nV  FaceTime\nW  WhatsApp\nZ  Zoom"
                     }
                   }
                 ],
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
@@ -4812,7 +2373,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -4820,16 +2381,26 @@
               {
                 "to": [
                   {
-                    "shell_command": "open -a '1Password.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.1password.1password"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a '1Password.app'",
+                "description": "1Password",
                 "type": "basic",
                 "from": {
                   "key_code": "1",
@@ -4842,24 +2413,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Obsidian.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "md.obsidian"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Obsidian.app'",
+                "description": "Obsidian",
                 "type": "basic",
                 "from": {
                   "key_code": "a",
@@ -4872,24 +2453,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Calendar.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.apple.iCal"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Calendar.app'",
+                "description": "Calendar",
                 "type": "basic",
                 "from": {
                   "key_code": "c",
@@ -4902,24 +2493,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Linear.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.linear"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Linear.app'",
+                "description": "Linear",
                 "type": "basic",
                 "from": {
                   "key_code": "d",
@@ -4932,24 +2533,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Claude.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.anthropic.claudefordesktop"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Claude.app'",
+                "description": "Claude",
                 "type": "basic",
                 "from": {
                   "key_code": "e",
@@ -4962,24 +2573,30 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Brave Browser.app'"
+                    "shell_command": "open -a \"$(osascript -l JavaScript -e 'ObjC.import(\"AppKit\"); $.NSWorkspace.sharedWorkspace.URLForApplicationToOpenURL($.NSURL.URLWithString(\"https://example.com\")).path.js')\""
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Brave Browser.app'",
+                "description": "Default browser",
                 "type": "basic",
                 "from": {
                   "key_code": "f",
@@ -4992,24 +2609,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Messages.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.apple.MobileSMS"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Messages.app'",
+                "description": "Messages",
                 "type": "basic",
                 "from": {
                   "key_code": "i",
@@ -5022,24 +2649,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Spotify.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.spotify.client"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Spotify.app'",
+                "description": "Spotify",
                 "type": "basic",
                 "from": {
                   "key_code": "m",
@@ -5052,24 +2689,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Notion.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "notion.id"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Notion.app'",
+                "description": "Notion",
                 "type": "basic",
                 "from": {
                   "key_code": "n",
@@ -5082,24 +2729,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Slack.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.tinyspeck.slackmacgap"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Slack.app'",
+                "description": "Slack",
                 "type": "basic",
                 "from": {
                   "key_code": "s",
@@ -5112,24 +2769,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Rex.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.superlogical.rex"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'Rex.app'",
+                "description": "Rex",
                 "type": "basic",
                 "from": {
                   "key_code": "t",
@@ -5142,24 +2809,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'FaceTime.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "com.apple.FaceTime"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'FaceTime.app'",
+                "description": "FaceTime",
                 "type": "basic",
                 "from": {
                   "key_code": "v",
@@ -5172,24 +2849,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'WhatsApp.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "net.whatsapp.WhatsApp"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'WhatsApp.app'",
+                "description": "WhatsApp",
                 "type": "basic",
                 "from": {
                   "key_code": "w",
@@ -5202,24 +2889,34 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               },
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'zoom.us.app'"
+                    "software_function": {
+                      "open_application": {
+                        "bundle_identifier": "us.zoom.xos"
+                      }
+                    }
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_o",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open -a 'zoom.us.app'",
+                "description": "Zoom",
                 "type": "basic",
                 "from": {
                   "key_code": "z",
@@ -5232,278 +2929,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: spacebar",
-                "type": "basic",
-                "from": {
-                  "key_code": "spacebar",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: escape",
-                "type": "basic",
-                "from": {
-                  "key_code": "escape",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: caps_lock",
-                "type": "basic",
-                "from": {
-                  "key_code": "caps_lock",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: tab",
-                "type": "basic",
-                "from": {
-                  "key_code": "tab",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: delete_or_backspace",
-                "type": "basic",
-                "from": {
-                  "key_code": "delete_or_backspace",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: up_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "up_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: down_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "down_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: left_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "left_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: right_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "right_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: return_or_enter",
-                "type": "basic",
-                "from": {
-                  "key_code": "return_or_enter",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_o",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "o"
                   }
                 ]
               }
@@ -5513,7 +2940,7 @@
             "description": "Action Layer sticky sublayer \"r\"",
             "manipulators": [
               {
-                "description": "Toggle Sticky Layer sublayer r",
+                "description": "Toggle sticky sublayer r",
                 "type": "basic",
                 "from": {
                   "key_code": "r",
@@ -5526,32 +2953,18 @@
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 1
+                      "name": "action_sublayer",
+                      "value": "r"
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": "Raycast\n1  Bluetooth device 1\n2  Bluetooth device 2\nC  Color picker\nE  Emoji\nP  Confetti\nH  Clipboard history"
                     }
                   }
                 ],
                 "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_b",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_g",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_n",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_o",
-                    "value": 0
-                  },
                   {
                     "type": "variable_if",
                     "name": "action_layer",
@@ -5559,7 +2972,7 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_r",
+                    "name": "action_sublayer",
                     "value": 0
                   }
                 ]
@@ -5571,12 +2984,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-1",
+                "description": "Bluetooth device 1",
                 "type": "basic",
                 "from": {
                   "key_code": "1",
@@ -5589,8 +3008,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "r"
                   }
                 ]
               },
@@ -5601,12 +3020,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-2",
+                "description": "Bluetooth device 2",
                 "type": "basic",
                 "from": {
                   "key_code": "2",
@@ -5619,8 +3044,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "r"
                   }
                 ]
               },
@@ -5631,12 +3056,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open raycast://extensions/thomas/color-picker/pick-color?launchType=background",
+                "description": "Color picker",
                 "type": "basic",
                 "from": {
                   "key_code": "c",
@@ -5649,8 +3080,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "r"
                   }
                 ]
               },
@@ -5661,12 +3092,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open raycast://extensions/raycast/emoji-symbols/search-emoji-symbols",
+                "description": "Emoji",
                 "type": "basic",
                 "from": {
                   "key_code": "e",
@@ -5679,8 +3116,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "r"
                   }
                 ]
               },
@@ -5691,12 +3128,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open raycast://extensions/raycast/raycast/confetti?launchType=background",
+                "description": "Confetti",
                 "type": "basic",
                 "from": {
                   "key_code": "p",
@@ -5709,8 +3152,8 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "r"
                   }
                 ]
               },
@@ -5721,12 +3164,18 @@
                   },
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
-                "description": "Open raycast://extensions/raycast/clipboard-history/clipboard-history",
+                "description": "Clipboard history",
                 "type": "basic",
                 "from": {
                   "key_code": "h",
@@ -5739,16 +3188,20 @@
                 "conditions": [
                   {
                     "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
+                    "name": "action_sublayer",
+                    "value": "r"
                   }
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "description": "Action Layer: unmapped key cancels sticky sublayer",
+            "manipulators": [
               {
-                "description": "Deactivate sticky sublayer on unmapped key: spacebar",
                 "type": "basic",
                 "from": {
-                  "key_code": "spacebar",
+                  "key_code": "left_control",
                   "modifiers": {
                     "optional": [
                       "any"
@@ -5758,24 +3211,52 @@
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
+                      "name": "action_sublayer",
                       "value": 0
                     }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "left_control"
                   }
                 ],
                 "conditions": [
                   {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "w"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "e"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "c"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "p"
                   }
                 ]
               },
               {
-                "description": "Deactivate sticky sublayer on unmapped key: escape",
                 "type": "basic",
                 "from": {
-                  "key_code": "escape",
+                  "key_code": "left_shift",
                   "modifiers": {
                     "optional": [
                       "any"
@@ -5785,22 +3266,382 @@
                 "to": [
                   {
                     "set_variable": {
-                      "name": "layer_sublayer_r",
+                      "name": "action_sublayer",
                       "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "left_shift"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "w"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "e"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "c"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "p"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "left_option",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "left_option"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "w"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "e"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "c"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "p"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "left_command"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "w"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "e"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "c"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "p"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "right_control",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "right_control"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "w"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "e"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "c"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "p"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "right_shift",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "right_shift"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "w"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "e"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "c"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "p"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "right_option",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "right_option"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "w"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "e"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "c"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "p"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "any": "key_code",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "action_sublayer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "action_sublayer_hint",
+                      "text": ""
                     }
                   }
                 ],
                 "conditions": [
                   {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "w"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "e"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "c"
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "action_sublayer",
+                    "value": "p"
                   }
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "description": "Power Caps Lock",
+            "manipulators": [
               {
-                "description": "Deactivate sticky sublayer on unmapped key: caps_lock",
-                "type": "basic",
+                "description": "Tap -> Escape, Hold -> Left Control",
                 "from": {
                   "key_code": "caps_lock",
                   "modifiers": {
@@ -5811,208 +3652,15 @@
                 },
                 "to": [
                   {
-                    "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 0
-                    }
+                    "key_code": "left_control"
                   }
                 ],
-                "conditions": [
+                "to_if_alone": [
                   {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: tab",
-                "type": "basic",
-                "from": {
-                  "key_code": "tab",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 0
-                    }
+                    "key_code": "escape"
                   }
                 ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: delete_or_backspace",
-                "type": "basic",
-                "from": {
-                  "key_code": "delete_or_backspace",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: up_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "up_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: down_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "down_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: left_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "left_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: right_arrow",
-                "type": "basic",
-                "from": {
-                  "key_code": "right_arrow",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "description": "Deactivate sticky sublayer on unmapped key: return_or_enter",
-                "type": "basic",
-                "from": {
-                  "key_code": "return_or_enter",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "layer_sublayer_r",
-                      "value": 0
-                    }
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "layer_sublayer_r",
-                    "value": 1
-                  }
-                ]
+                "type": "basic"
               }
             ]
           }

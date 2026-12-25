@@ -9,6 +9,10 @@ Right Command alone sends Escape.
 **Caps Lock** sends Escape when tapped and acts as Left Control when held. While a
 sticky sublayer is active, Caps Lock cancels it instead.
 
+Sublayers list their keys on screen: sticky ones right away, the others once you hold
+their key for a moment. Any key a sticky sublayer doesn't map cancels it, and pressing
+Right Command again starts over.
+
 ## Direct mappings — Right Command + key
 
 - `spacebar` → Create unique note
@@ -29,44 +33,44 @@ sticky sublayer is active, Caps Lock cancels it instead.
 
 ## Sublayers — Right Command + key, then a sub-key (active while held)
 
-- **`w`**
+- **`w`** Window
   - `semicolon` → Window: Hide
-  - `y` → Window: previous-display
-  - `o` → Window: next-display
+  - `y` → Window: Previous Display
+  - `o` → Window: Next Display
   - `u` → Window: Previous Tab
   - `i` → Window: Next Tab
-  - `k` → Window: top-half
-  - `j` → Window: bottom-half
-  - `h` → Window: left-half
-  - `l` → Window: right-half
-  - `f` → Window: maximize
-  - `g` → Window: almost-maximize
+  - `k` → Window: Top Half
+  - `j` → Window: Bottom Half
+  - `h` → Window: Left Half
+  - `l` → Window: Right Half
+  - `f` → Window: Maximize
+  - `g` → Window: Almost Maximize
   - `n` → Window: Next Window
   - `open_bracket` → Window: Back
   - `close_bracket` → Window: Forward
-  - `m` → Window: first-third
-  - `comma` → Window: center-third
-  - `period` → Window: last-third
+  - `m` → Window: First Third
+  - `comma` → Window: Center Third
+  - `period` → Window: Last Third
 
-- **`e`**
-  - `u` → `volume_increment`
-  - `j` → `volume_decrement`
-  - `i` → `display_brightness_increment`
-  - `k` → `display_brightness_decrement`
+- **`e`** System
+  - `u` → System: Volume Up
+  - `j` → System: Volume Down
+  - `i` → System: Brightness Up
+  - `k` → System: Brightness Down
   - `l` → System: Lock Screen
-  - `p` → `play_or_pause`
-  - `semicolon` → `fastforward`
-  - `v` → `left_option + spacebar`
-  - `t` → Open raycast://extensions/raycast/system/toggle-system-appearance
+  - `p` → System: Play/Pause
+  - `semicolon` → System: Next Track
+  - `v` → System: Voice
+  - `t` → System: Toggle Appearance
   - `m` → System: Mute Microphone
   - `d` → System: Do Not Disturb
 
-- **`c`**
+- **`c`** Music
   - `p` → Music: Play/Pause
   - `n` → Music: Next Track
   - `b` → Music: Previous Track
 
-- **`p`**
+- **`p`** Presentify
   - `a` → Presentify: Annotate Screen
   - `d` → Presentify: Annotate Without Controls
   - `f` → Presentify: Highlight Cursor
@@ -74,46 +78,46 @@ sticky sublayer is active, Caps Lock cancels it instead.
 
 ## Sticky sublayers — tap to latch until the next key press
 
-- **`b`**
-  - `c` → Open https://calendar.google.com/calendar/u/0/r/week
-  - `e` → Open https://gmail.com
-  - `g` → Open https://github.com
-  - `l` → Open https://leetcode.com/problemset/
-  - `t` → Open https://monkeytype.com
+- **`b`** Browse
+  - `c` → Google Calendar
+  - `e` → Gmail
+  - `g` → GitHub
+  - `l` → LeetCode
+  - `t` → Monkeytype
 
-- **`g`**
-  - `h` → Open https://github.com/ratoru/homepage
-  - `d` → Open https://github.com/ratoru/dotfiles
-  - `k` → Open https://github.com/ratoru/qmk_userspace
+- **`g`** GitHub
+  - `h` → homepage
+  - `d` → dotfiles
+  - `k` → qmk_userspace
 
-- **`n`**
+- **`n`** Notes
   - `a` → Create unique note, append clipboard
   - `d` → Open daily note
   - `f` → Find notes
   - `s` → Search notes
-  - `c` → Open "obsidian://open?vault=303fb300701cd23b&file=Categories%2FPeople%23Contact%20today"
-  - `v` → Open "obsidian://new?vault=303fb300701cd23b&clipboard&append"
+  - `c` → Contact note
+  - `v` → New note from clipboard
 
-- **`o`**
-  - `1` → Open -a '1Password.app'
-  - `a` → Open -a 'Obsidian.app'
-  - `c` → Open -a 'Calendar.app'
-  - `d` → Open -a 'Linear.app'
-  - `e` → Open -a 'Claude.app'
-  - `f` → Open -a 'Brave Browser.app'
-  - `i` → Open -a 'Messages.app'
-  - `m` → Open -a 'Spotify.app'
-  - `n` → Open -a 'Notion.app'
-  - `s` → Open -a 'Slack.app'
-  - `t` → Open -a 'Rex.app'
-  - `v` → Open -a 'FaceTime.app'
-  - `w` → Open -a 'WhatsApp.app'
-  - `z` → Open -a 'zoom.us.app'
+- **`o`** Open
+  - `1` → 1Password
+  - `a` → Obsidian
+  - `c` → Calendar
+  - `d` → Linear
+  - `e` → Claude
+  - `f` → Default browser
+  - `i` → Messages
+  - `m` → Spotify
+  - `n` → Notion
+  - `s` → Slack
+  - `t` → Rex
+  - `v` → FaceTime
+  - `w` → WhatsApp
+  - `z` → Zoom
 
-- **`r`**
-  - `1` → Open raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-1
-  - `2` → Open raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-2
-  - `c` → Open raycast://extensions/thomas/color-picker/pick-color?launchType=background
-  - `e` → Open raycast://extensions/raycast/emoji-symbols/search-emoji-symbols
-  - `p` → Open raycast://extensions/raycast/raycast/confetti?launchType=background
-  - `h` → Open raycast://extensions/raycast/clipboard-history/clipboard-history
+- **`r`** Raycast
+  - `1` → Bluetooth device 1
+  - `2` → Bluetooth device 2
+  - `c` → Color picker
+  - `e` → Emoji
+  - `p` → Confetti
+  - `h` → Clipboard history

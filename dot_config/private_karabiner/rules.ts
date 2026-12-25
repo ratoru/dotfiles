@@ -1,17 +1,20 @@
 import { writeFileSync } from "node:fs";
 import type { KarabinerRules } from "./types.ts";
 import {
-  app,
+  appById,
+  closeSubLayer,
   consumer,
   createLayerSubLayers,
-  generateSubLayerVariableName,
+  defaultBrowser,
+  genericDesktop,
+  hold,
+  LAYER_VARIABLE,
   type LayerCommand,
   mapTo,
   open,
   // biome-ignore lint/correctness/noUnusedImports: kept handy for new mappings
   shell as _shell,
   sticky,
-  stickySubLayerKeys,
   type SubLayers,
   window,
 } from "./utils.ts";
@@ -35,10 +38,10 @@ function obsidian(args: string, description: string): LayerCommand {
 }
 
 // Every Right Command (action layer) mapping lives in this single map. Direct
-// mappings (e.g. j -> left arrow) sit next to sublayers (e.g. w -> Window). Wrap a
-// sublayer in `sticky(...)` to make it latch on until the next key press; leave it
-// unwrapped for hold-to-use. The caps-lock escape hatch below derives the list of
-// sticky sublayers from this map automatically, so that is the only edit needed.
+// mappings (e.g. j -> left arrow) sit next to sublayers (e.g. w -> Window). Use
+// `hold("Name", ...)` for a sublayer that is active while its key is held, or
+// `sticky("Name", ...)` for one that latches on until the next key press. Both list
+// their keys on screen, using the name and the command descriptions.
 export const actionLayer: SubLayers = {
   // Create a unique (zk-timestamped, journal-templated) note and focus Obsidian.
   spacebar: obsidian(
@@ -47,7 +50,7 @@ export const actionLayer: SubLayers = {
   ),
 
   // w = "Window"
-  w: {
+  w: hold("Window", {
     semicolon: mapTo("h", ["right_command"], "Window: Hide"),
     y: window("previous-display"),
     o: window("next-display"),
@@ -74,34 +77,45 @@ export const actionLayer: SubLayers = {
     m: window("first-third"),
     comma: window("center-third"),
     period: window("last-third"),
-  },
+  }),
 
   // s = "System"
-  e: {
-    u: mapTo("volume_increment"),
-    j: mapTo("volume_decrement"),
-    i: mapTo("display_brightness_increment"),
-    k: mapTo("display_brightness_decrement"),
+  e: hold("System", {
+    u: mapTo("volume_increment", undefined, "System: Volume Up"),
+    j: mapTo("volume_decrement", undefined, "System: Volume Down"),
+    i: mapTo(
+      "display_brightness_increment",
+      undefined,
+      "System: Brightness Up",
+    ),
+    k: mapTo(
+      "display_brightness_decrement",
+      undefined,
+      "System: Brightness Down",
+    ),
     l: mapTo("q", ["right_control", "right_command"], "System: Lock Screen"),
-    p: mapTo("play_or_pause"),
-    semicolon: mapTo("fastforward"),
+    p: mapTo("play_or_pause", undefined, "System: Play/Pause"),
+    semicolon: consumer("scan_next_track", "System: Next Track"),
     // 'v'oice
-    v: mapTo("spacebar", ["left_option"]),
+    v: mapTo("spacebar", ["left_option"], "System: Voice"),
     // "T"heme
-    t: open(`raycast://extensions/raycast/system/toggle-system-appearance`),
+    t: open(
+      "raycast://extensions/raycast/system/toggle-system-appearance",
+      "System: Toggle Appearance",
+    ),
     // "M"ic mute (v15.6 consumer key)
     m: consumer("microphone", "System: Mute Microphone"),
-    // "D"o Not Disturb (v15.8 key)
-    d: mapTo("do_not_disturb", undefined, "System: Do Not Disturb"),
-  },
+    // "D"o Not Disturb (v15.8, a generic_desktop usage rather than a key_code)
+    d: genericDesktop("do_not_disturb", "System: Do Not Disturb"),
+  }),
 
   // c = Musi*c* which isn't "m" because we want it to be on the left hand
-  c: {
+  c: hold("Music", {
     p: consumer("play_or_pause", "Music: Play/Pause"),
     // scan_next/previous are true track-skip (fastforward/rewind only seek).
     n: consumer("scan_next_track", "Music: Next Track"),
     b: consumer("scan_previous_track", "Music: Previous Track"),
-  },
+  }),
 
   j: mapTo("left_arrow"),
   k: mapTo("down_arrow"),
@@ -112,7 +126,7 @@ export const actionLayer: SubLayers = {
   semicolon: mapTo("delete_or_backspace"),
   // p = "Presentify" (nested sublayer). Note: this replaces the old
   // delete_forward mapping that used to live on `p`.
-  p: {
+  p: hold("Presentify", {
     a: mapTo(
       "a",
       ["left_control", "left_shift", "left_option"],
@@ -133,7 +147,7 @@ export const actionLayer: SubLayers = {
       ["left_control", "left_shift", "left_option"],
       "Presentify: Spotlight Cursor",
     ),
-  },
+  }),
   f: mapTo("left_shift"),
   d: mapTo("left_command"),
   s: mapTo("left_option"),
@@ -147,26 +161,29 @@ export const actionLayer: SubLayers = {
 
   // --- Sticky sublayers ---
   // Tap Right Command + key to latch the mode on until the next key press.
-  // Unwrap `sticky(...)` on any of these to make it hold-to-use instead.
+  // Use `hold(...)` instead on any of these to make it hold-to-use.
 
   // b = "B"rowse
-  b: sticky({
-    c: open("https://calendar.google.com/calendar/u/0/r/week"),
-    e: open("https://gmail.com"),
-    g: open("https://github.com"),
-    l: open("https://leetcode.com/problemset/"),
-    t: open("https://monkeytype.com"),
+  b: sticky("Browse", {
+    c: open(
+      "https://calendar.google.com/calendar/u/0/r/week",
+      "Google Calendar",
+    ),
+    e: open("https://gmail.com", "Gmail"),
+    g: open("https://github.com", "GitHub"),
+    l: open("https://leetcode.com/problemset/", "LeetCode"),
+    t: open("https://monkeytype.com", "Monkeytype"),
   }),
 
   // g = "G"itHub
-  g: sticky({
-    h: open("https://github.com/ratoru/homepage"),
-    d: open("https://github.com/ratoru/dotfiles"),
-    k: open("https://github.com/ratoru/qmk_userspace"),
+  g: sticky("GitHub", {
+    h: open("https://github.com/ratoru/homepage", "homepage"),
+    d: open("https://github.com/ratoru/dotfiles", "dotfiles"),
+    k: open("https://github.com/ratoru/qmk_userspace", "qmk_userspace"),
   }),
 
   // n = "Notes"
-  n: sticky({
+  n: sticky("Notes", {
     // Create a unique (templated) note, then append the clipboard to it, keeping
     // the template's frontmatter intact instead of replacing it with `content=`.
     a: {
@@ -195,44 +212,58 @@ export const actionLayer: SubLayers = {
     // Open "C"ontact note
     c: open(
       `"obsidian://open?vault=${OBSIDIAN_VAULT}&file=Categories%2FPeople%23Contact%20today"`,
+      "Contact note",
     ),
     // Paste clipboard into new note
-    v: open(`"obsidian://new?vault=${OBSIDIAN_VAULT}&clipboard&append"`),
+    v: open(
+      `"obsidian://new?vault=${OBSIDIAN_VAULT}&clipboard&append"`,
+      "New note from clipboard",
+    ),
   }),
 
   // o = "Open" applications
-  o: sticky({
-    1: app("1Password"),
-    a: app("Obsidian"),
-    c: app("Calendar"),
-    d: app("Linear"),
-    e: app("Claude"),
-    f: app("Brave Browser"),
-    i: app("Messages"),
-    m: app("Spotify"),
-    n: app("Notion"),
-    s: app("Slack"),
-    t: app("Rex"),
-    v: app("FaceTime"),
-    w: app("WhatsApp"),
-    z: app("zoom.us"),
+  o: sticky("Open", {
+    1: appById("com.1password.1password", "1Password"),
+    a: appById("md.obsidian", "Obsidian"),
+    c: appById("com.apple.iCal", "Calendar"),
+    d: appById("com.linear", "Linear"),
+    e: appById("com.anthropic.claudefordesktop", "Claude"),
+    f: defaultBrowser(),
+    i: appById("com.apple.MobileSMS", "Messages"),
+    m: appById("com.spotify.client", "Spotify"),
+    n: appById("notion.id", "Notion"),
+    s: appById("com.tinyspeck.slackmacgap", "Slack"),
+    t: appById("com.superlogical.rex", "Rex"),
+    v: appById("com.apple.FaceTime", "FaceTime"),
+    w: appById("net.whatsapp.WhatsApp", "WhatsApp"),
+    z: appById("us.zoom.xos", "Zoom"),
   }),
 
   // r = "Raycast"
-  r: sticky({
+  r: sticky("Raycast", {
     c: open(
       "raycast://extensions/thomas/color-picker/pick-color?launchType=background",
+      "Color picker",
     ),
-    e: open("raycast://extensions/raycast/emoji-symbols/search-emoji-symbols"),
+    e: open(
+      "raycast://extensions/raycast/emoji-symbols/search-emoji-symbols",
+      "Emoji",
+    ),
     p: open(
       "raycast://extensions/raycast/raycast/confetti?launchType=background",
+      "Confetti",
     ),
-    h: open("raycast://extensions/raycast/clipboard-history/clipboard-history"),
+    h: open(
+      "raycast://extensions/raycast/clipboard-history/clipboard-history",
+      "Clipboard history",
+    ),
     1: open(
       "raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-1",
+      "Bluetooth device 1",
     ),
     2: open(
       "raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-2",
+      "Bluetooth device 2",
     ),
   }),
 };
@@ -251,9 +282,11 @@ const rules: KarabinerRules[] = [
           },
         },
         to: [
+          // Pressing the layer key again starts over from any latched sublayer.
+          ...closeSubLayer(),
           {
             set_variable: {
-              name: "action_layer",
+              name: LAYER_VARIABLE,
               value: 1,
             },
           },
@@ -261,7 +294,7 @@ const rules: KarabinerRules[] = [
         to_after_key_up: [
           {
             set_variable: {
-              name: "action_layer",
+              name: LAYER_VARIABLE,
               value: 0,
             },
           },
@@ -275,6 +308,11 @@ const rules: KarabinerRules[] = [
       },
     ],
   },
+
+  ...createLayerSubLayers(actionLayer),
+
+  // Must come after the layers: the first match wins, so while a sticky sublayer is
+  // latched its cancel rule claims caps lock before this does.
   {
     description: "Power Caps Lock",
     manipulators: [
@@ -296,22 +334,10 @@ const rules: KarabinerRules[] = [
             key_code: "escape",
           },
         ],
-        conditions: [
-          // Only allow caps lock -> control when sticky sublayers are inactive, so
-          // caps lock can cancel an active sticky sublayer. Derived from whatever is
-          // wrapped in `sticky(...)` in actionLayer, so there is nothing to keep in sync.
-          ...stickySubLayerKeys(actionLayer).map((key) => ({
-            type: "variable_if" as const,
-            name: generateSubLayerVariableName(key),
-            value: 0,
-          })),
-        ],
         type: "basic",
       },
     ],
   },
-
-  ...createLayerSubLayers(actionLayer, "action_layer"),
 ];
 
 const config = {

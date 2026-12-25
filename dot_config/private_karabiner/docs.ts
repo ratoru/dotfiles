@@ -1,20 +1,10 @@
 import { writeFileSync } from "node:fs";
 import { actionLayer } from "./rules.ts";
-import type {
-  LayerCommand,
-  LayerKeySublayer,
-  StickySubLayer,
+import {
+  isLayerCommand,
+  type LayerCommand,
+  type LayerKeySublayer,
 } from "./utils.ts";
-
-type SubLayerValue = LayerCommand | LayerKeySublayer | StickySubLayer;
-
-function isCommand(v: SubLayerValue): v is LayerCommand {
-  return "to" in v;
-}
-
-function isSticky(v: SubLayerValue): v is StickySubLayer {
-  return "sticky" in v;
-}
 
 /** Human-readable summary of what a command does, for the cheat-sheet. */
 function describe(cmd: LayerCommand): string {
@@ -26,6 +16,7 @@ function describe(cmd: LayerCommand): string {
     return `\`${mods}${to.key_code}\``;
   }
   if (to.consumer_key_code) return `\`${to.consumer_key_code}\` (consumer)`;
+  if (to.generic_desktop) return `\`${to.generic_desktop}\` (generic desktop)`;
   if (to.shell_command) return `\`${to.shell_command}\``;
   if (to.software_function?.open_application) {
     const o = to.software_function.open_application;
@@ -51,12 +42,12 @@ const sublayerBlocks: string[] = [];
 const stickyBlocks: string[] = [];
 
 for (const [key, value] of Object.entries(actionLayer)) {
-  if (isSticky(value)) {
-    stickyBlocks.push(`- **\`${key}\`**\n${subLayerLines(value.sticky)}`);
-  } else if (isCommand(value)) {
+  if (isLayerCommand(value)) {
     directLines.push(`- \`${key}\` → ${describe(value)}`);
   } else {
-    sublayerBlocks.push(`- **\`${key}\`**\n${subLayerLines(value)}`);
+    (value.sticky ? stickyBlocks : sublayerBlocks).push(
+      `- **\`${key}\`** ${value.name}\n${subLayerLines(value.commands)}`,
+    );
   }
 }
 
@@ -70,6 +61,10 @@ Right Command alone sends Escape.
 
 **Caps Lock** sends Escape when tapped and acts as Left Control when held. While a
 sticky sublayer is active, Caps Lock cancels it instead.
+
+Sublayers list their keys on screen: sticky ones right away, the others once you hold
+their key for a moment. Any key a sticky sublayer doesn't map cancels it, and pressing
+Right Command again starts over.
 
 ## Direct mappings — Right Command + key
 

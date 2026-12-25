@@ -10,12 +10,15 @@ export interface Manipulator {
   to?: To[];
   to_after_key_up?: To[];
   to_if_alone?: To[];
+  /** Posted once the key is held past the threshold with no other key pressed. */
+  to_if_held_down?: To[];
   parameters?: Parameters;
   conditions?: Conditions[];
 }
 
 export interface Parameters {
   "basic.simultaneous_threshold_milliseconds"?: number;
+  "basic.to_if_held_down_threshold_milliseconds"?: number; // default 500
 }
 
 export type Conditions =
@@ -23,7 +26,7 @@ export type Conditions =
   | DeviceCondition
   | KeyboardTypeCondition
   | InputSourceCondition
-  | VaribaleCondition
+  | VariableCondition
   | EventChangedCondition;
 
 type FrontMostApplicationCondition = {
@@ -71,10 +74,10 @@ interface InputSource {
   input_mode_id?: string;
 }
 
-type VaribaleCondition = {
+type VariableCondition = {
   type: "variable_if" | "variable_unless";
-  name: string | number | boolean;
-  value: string | number;
+  name: string;
+  value: string | number | boolean;
   description?: string;
 };
 
@@ -116,6 +119,8 @@ export type ModifiersKeys =
 
 export interface From {
   key_code?: KeyCode;
+  /** Match every event of the given kind (modifier keys included). */
+  any?: "key_code" | "consumer_key_code" | "pointing_button";
   simultaneous?: SimultaneousFrom[];
   simultaneous_options?: SimultaneousOptions;
   modifiers?: Modifiers;
@@ -133,8 +138,16 @@ export interface To {
    * @see: {@link https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/to/}
    */
   consumer_key_code?: ConsumerKeyCode;
+  /** Generic desktop usages. These are NOT valid as `key_code`. */
+  generic_desktop?: GenericDesktopKeyCode;
   modifiers?: ModifiersKeys[];
   shell_command?: string;
+  /** Show an on-screen message. Send an empty `text` to remove it again. */
+  set_notification_message?: {
+    id: string;
+    text: string;
+    duration_milliseconds?: number; // (v16.2)
+  };
   set_variable?: {
     name: string;
     value: boolean | number | string;
@@ -171,6 +184,11 @@ export type ConsumerKeyCode =
   | "ac_search" // (v15.4)
   | "ac_desktop_show_all_windows" // Mission Control (v16.1)
   | "ac_desktop_show_all_applications"; // App Exposé (v16.1)
+
+export type GenericDesktopKeyCode =
+  | "do_not_disturb" // (v15.8)
+  | "system_sleep" // (v15.4)
+  | "system_app_menu"; // (v15.6)
 
 export interface MouseKey {
   y?: number;
@@ -305,8 +323,6 @@ export type KeyCode =
   //   not_from: true
   | "mission_control"
   //   not_from: true
-  | "do_not_disturb"
-  //   generic_desktop::do_not_disturb (v15.8)
   | "launchpad"
   //   not_from: true
   | "dashboard"

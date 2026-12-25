@@ -16,8 +16,8 @@ If you like TypeScript and want your Karabiner configuration maintainable & type
 There are three kinds of bindings:
 
 1. **Direct mappings**: Right Command + key triggers an immediate action (e.g. Right Command + J = Left Arrow).
-2. **Sublayers**: Right Command + sublayer key, then a sub-key, while held (e.g. Right Command + W + F = maximize).
-3. **Sticky sublayers**: Right Command + sublayer key latches a mode until the next key press.
+2. **Sublayers**: Right Command + sublayer key, then a sub-key, while held (e.g. Right Command + W + F = maximize). Pause on the sublayer key to list its keys on screen.
+3. **Sticky sublayers**: Right Command + sublayer key latches a mode until the next key press. Its keys are listed on screen meanwhile, and any key it doesn't map just cancels it.
 
 See [`KEYMAP.md`](./KEYMAP.md) for the full keymap.
 
@@ -27,7 +27,7 @@ See [`KEYMAP.md`](./KEYMAP.md) for the full keymap.
 
 Make sure you have [Karabiner Elements](https://karabiner-elements.pqrs.org/) and [Node.js](https://nodejs.org/) 24.2 or newer installed. Then store your config in one of the following places.
 
-- **Option 1**: Keep this config in `~/.config/karabiner/`.
+- **Option 1**: Manage this config with [chezmoi](https://www.chezmoi.io/), as I do. See [Making changes](#making-changes).
 - **Option 2**:
   - Install & start Karabiner Elements
   - Clone this repository
@@ -41,7 +41,7 @@ Make sure you have [Karabiner Elements](https://karabiner-elements.pqrs.org/) an
 # Install the formatter, linter and type checker (not needed to build)
 npm install
 
-# Build config (generates karabiner.json)
+# Build config (generates private_karabiner.json, which chezmoi deploys as karabiner.json)
 npm run build
 
 # Watch mode (rebuilds on changes)
@@ -60,4 +60,15 @@ npm run lint
 npm run typecheck
 ```
 
-Edit `rules.ts`, run build, and your changes are live in Karabiner Elements.
+### Making changes
+
+Work in the chezmoi source folder, not in `~/.config/karabiner`. That one is only the deployed copy: `npm run build` there writes `private_karabiner.json`, which Karabiner Elements doesn't read, and `chezmoi apply` overwrites edits.
+
+1. `cd ~/.local/share/chezmoi/dot_config/private_karabiner`
+2. Edit `rules.ts`
+3. `npm run build && npm run docs`
+4. `chezmoi apply ~/.config/karabiner`
+
+Karabiner Elements reloads `karabiner.json` by itself. It skips mappings it can't parse and only logs them, so if a key does nothing, look for `karabiner.json error` in `~/.local/share/karabiner/log/core_service.log`.
+
+Without chezmoi, run `node rules.ts karabiner.json` in `~/.config/karabiner` instead.

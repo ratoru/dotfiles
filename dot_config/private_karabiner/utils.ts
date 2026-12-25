@@ -1,6 +1,7 @@
 import type {
   Conditions,
   ConsumerKeyCode,
+  GenericDesktopKeyCode,
   KarabinerRules,
   KeyCode,
   Manipulator,
@@ -26,242 +27,229 @@ export type LayerKeySublayer = {
   [key_code in KeyCode]?: LayerCommand;
 };
 
-/**
- * A sublayer wrapped in `sticky(...)`: it latches on when tapped and stays active
- * until the next key press, instead of the default hold-to-use behavior.
- */
-export interface StickySubLayer {
-  sticky: LayerKeySublayer;
+/** A nested layer. Create one with `hold(...)` or `sticky(...)`. */
+export interface SubLayer {
+  /** Title of the on-screen hint. */
+  name: string;
+  /** Latch until the next key press, instead of being active only while held. */
+  sticky: boolean;
+  commands: LayerKeySublayer;
 }
 
-/**
- * The value of a top-level layer key: a direct command, a hold-to-use sublayer, or
- * a sticky sublayer.
- */
+/** The value of a top-level layer key: a direct command or a sublayer. */
 export type SubLayers = {
-  [key_code in KeyCode]?: LayerCommand | LayerKeySublayer | StickySubLayer;
+  [key_code in KeyCode]?: LayerCommand | SubLayer;
 };
 
+/** 1 while the layer key is held, 0 otherwise. */
+export const LAYER_VARIABLE = "action_layer";
+
 /**
- * Build the manipulators for a single sublayer, e.g. Layer + O ("Open") so that
- * Layer + O + G opens Chrome. When `sticky`, the sublayer latches on when tapped and
- * stays active until the next key press; otherwise it is active only while held.
+ * Holds the key of the active sublayer (e.g. "o"), or 0 when there is none. Because
+ * it is a single variable, two sublayers can never be active at the same time.
  */
-function createSubLayer(
-  sublayer_key: KeyCode,
-  commands: LayerKeySublayer,
-  allSubLayerVariables: string[],
-  layerVariableName: string,
-  sticky: boolean,
-): Manipulator[] {
-  const subLayerVariableName = generateSubLayerVariableName(sublayer_key);
+const SUBLAYER_VARIABLE = "action_sublayer";
+const NO_SUBLAYER = 0;
 
-  // Only trigger a sublayer if no *other* sublayer is currently active. This lets us
-  // press other sublayer keys inside a sublayer (e.g. Layer + O > M).
-  const otherSublayersInactive = allSubLayerVariables
-    .filter((subLayerVariable) => subLayerVariable !== subLayerVariableName)
-    .map((subLayerVariable) => ({
-      type: "variable_if" as const,
-      name: subLayerVariable,
-      value: 0,
-    }));
+const HINT_ID = "action_sublayer_hint";
+/** How long a hold-to-use sublayer key is held before its hint appears. */
+const HINT_DELAY_MILLISECONDS = 400;
 
-  // Toggle the sublayer on. Hold-to-use resets on key up; sticky stays on until a
-  // command runs or an unmapped key cancels it, and only re-latches when off.
-  const toggle: Manipulator = {
-    description: `Toggle ${
-      sticky ? "Sticky " : ""
-    }Layer sublayer ${sublayer_key}`,
-    type: "basic",
-    from: {
-      key_code: sublayer_key,
-      modifiers: { optional: ["any"] },
-    },
-    ...(sticky
-      ? {}
-      : {
-          to_after_key_up: [
-            { set_variable: { name: subLayerVariableName, value: 0 } },
-          ],
-        }),
-    to: [{ set_variable: { name: subLayerVariableName, value: 1 } }],
-    conditions: [
-      ...otherSublayersInactive,
-      { type: "variable_if", name: layerVariableName, value: 1 },
-      ...(sticky
-        ? [
-            {
-              type: "variable_if" as const,
-              name: subLayerVariableName,
-              value: 0,
-            },
-          ]
-        : []),
-    ],
-  };
+/** How the hint shows keys whose name isn't simply the character they type. */
+const KEY_LABELS: { [key_code in KeyCode]?: string } = {
+  semicolon: ";",
+  comma: ",",
+  period: ".",
+  open_bracket: "[",
+  close_bracket: "]",
+};
 
-  // One manipulator per command key, active only while the sublayer is on. Sticky
-  // commands additionally switch the sublayer back off after firing.
-  const commandManipulators = (Object.keys(commands) as KeyCode[]).map(
-    (command_key): Manipulator => ({
-      ...commands[command_key],
-      type: "basic" as const,
-      from: {
-        key_code: command_key,
-        modifiers: { optional: ["any"] },
-      },
-      ...(sticky
-        ? {
-            to: [
-              ...(commands[command_key]!.to || []),
-              { set_variable: { name: subLayerVariableName, value: 0 } },
-            ],
-          }
-        : {}),
-      conditions: [
-        { type: "variable_if", name: subLayerVariableName, value: 1 },
-        ...(commands[command_key]!.conditions ?? []),
-      ],
-    }),
-  );
+const MODIFIER_KEYS = [
+  "left_control",
+  "left_shift",
+  "left_option",
+  "left_command",
+  "right_control",
+  "right_shift",
+  "right_option",
+] as const satisfies KeyCode[];
 
+function setSubLayer(value: KeyCode | typeof NO_SUBLAYER): To {
+  return { set_variable: { name: SUBLAYER_VARIABLE, value } };
+}
+
+function subLayerIs(value: KeyCode | typeof NO_SUBLAYER): Conditions {
+  return { type: "variable_if", name: SUBLAYER_VARIABLE, value };
+}
+
+function subLayerIsNot(value: KeyCode | typeof NO_SUBLAYER): Conditions {
+  return { type: "variable_unless", name: SUBLAYER_VARIABLE, value };
+}
+
+const layerIsHeld: Conditions = {
+  type: "variable_if",
+  name: LAYER_VARIABLE,
+  value: 1,
+};
+
+/** Leave whichever sublayer is active and remove its on-screen hint. */
+export function closeSubLayer(): To[] {
   return [
-    toggle,
-    ...commandManipulators,
-    // Sticky sublayers also cancel themselves on any unmapped "escape" key.
-    ...(sticky
-      ? generateDeactivationRules(
-          subLayerVariableName,
-          Object.keys(commands) as KeyCode[],
-        )
-      : []),
+    setSubLayer(NO_SUBLAYER),
+    { set_notification_message: { id: HINT_ID, text: "" } },
   ];
 }
 
+/** The on-screen hint of a sublayer: its name plus one line per command. */
+function showHint({ name, commands }: SubLayer): To {
+  const lines = Object.entries(commands).map(([key, { description = "" }]) => {
+    const label = KEY_LABELS[key as KeyCode] ?? key.toUpperCase();
+    // The title already says "Window", so "Window: Hide" only needs "Hide".
+    return `${label}  ${description.replace(`${name}: `, "")}`;
+  });
+  return {
+    set_notification_message: {
+      id: HINT_ID,
+      text: [name, ...lines].join("\n"),
+    },
+  };
+}
+
 /**
- * Flip a sublayer to "sticky" behavior: tap Layer + sublayer key to latch it on,
- * then it stays active until the next key press (a mapped key runs its command, an
- * unmapped key just cancels). Leave a sublayer unwrapped for the default hold-to-use
- * behavior. Wrapping / unwrapping with `sticky(...)` is the ONLY change needed to
- * switch a sublayer between the two modes.
+ * Build the manipulators for a single sublayer, e.g. Layer + O ("Open") so that
+ * Layer + O + S opens Slack. A hold sublayer is active only while its key is held, and
+ * shows its hint if you pause on it; pressing a command key first cancels the hint. A
+ * sticky one latches on, shows its hint at once, and closes after running a command.
  */
-export function sticky(commands: LayerKeySublayer): StickySubLayer {
-  return { sticky: commands };
+function createSubLayer(
+  sublayer_key: KeyCode,
+  subLayer: SubLayer,
+): Manipulator[] {
+  const { sticky, commands } = subLayer;
+
+  const toggle: Manipulator = {
+    description: `Toggle ${sticky ? "sticky " : ""}sublayer ${sublayer_key}`,
+    type: "basic",
+    from: { key_code: sublayer_key, modifiers: { optional: ["any"] } },
+    ...(sticky
+      ? { to: [setSubLayer(sublayer_key), showHint(subLayer)] }
+      : {
+          to: [setSubLayer(sublayer_key)],
+          to_if_held_down: [showHint(subLayer)],
+          to_after_key_up: closeSubLayer(),
+          parameters: {
+            "basic.to_if_held_down_threshold_milliseconds":
+              HINT_DELAY_MILLISECONDS,
+          },
+        }),
+    conditions: [layerIsHeld, subLayerIs(NO_SUBLAYER)],
+  };
+
+  const commandManipulators = Object.entries(commands).map(
+    ([command_key, command]): Manipulator => ({
+      ...command,
+      type: "basic",
+      from: {
+        key_code: command_key as KeyCode,
+        modifiers: { optional: ["any"] },
+      },
+      to: [...command.to, ...(sticky ? closeSubLayer() : [])],
+      conditions: [subLayerIs(sublayer_key), ...(command.conditions ?? [])],
+    }),
+  );
+
+  return [toggle, ...commandManipulators];
 }
 
-function isStickyLayer(
-  value: LayerCommand | LayerKeySublayer | StickySubLayer,
-): value is StickySubLayer {
-  return "sticky" in value;
+/**
+ * Close a latched sticky sublayer on any key it doesn't map. The key itself is
+ * swallowed, except for modifiers: those still go through, so that e.g. Command + C
+ * keeps working while a sublayer is latched. Must come after all sublayer commands.
+ */
+function createStickyCancelRule(holdSubLayerKeys: KeyCode[]): KarabinerRules {
+  const conditions = [
+    subLayerIsNot(NO_SUBLAYER),
+    ...holdSubLayerKeys.map(subLayerIsNot),
+  ];
+  return {
+    description: "Action Layer: unmapped key cancels sticky sublayer",
+    manipulators: [
+      ...MODIFIER_KEYS.map(
+        (key_code): Manipulator => ({
+          type: "basic",
+          from: { key_code, modifiers: { optional: ["any"] } },
+          to: [...closeSubLayer(), { key_code }],
+          conditions,
+        }),
+      ),
+      {
+        type: "basic",
+        from: { any: "key_code", modifiers: { optional: ["any"] } },
+        to: closeSubLayer(),
+        conditions,
+      },
+    ],
+  };
 }
 
-function isLayerCommand(
-  value: LayerCommand | LayerKeySublayer,
+/**
+ * A sublayer that is active only while its key is held. `name` titles the on-screen
+ * hint, which appears after a short pause.
+ */
+export function hold(name: string, commands: LayerKeySublayer): SubLayer {
+  return { name, sticky: false, commands };
+}
+
+/**
+ * A sublayer that latches on when tapped and stays active until the next key press (a
+ * mapped key runs its command, an unmapped key just cancels). `name` titles the
+ * on-screen hint. Swap with `hold(...)` to change the behavior; nothing else to edit.
+ */
+export function sticky(name: string, commands: LayerKeySublayer): SubLayer {
+  return { name, sticky: true, commands };
+}
+
+export function isLayerCommand(
+  value: LayerCommand | SubLayer,
 ): value is LayerCommand {
   return "to" in value;
 }
 
 /**
- * The sublayer keys currently wrapped in `sticky(...)`. Use this to build the
- * caps-lock escape hatch so it stays in sync automatically.
+ * Create the rules for every key of the layer: direct commands, hold-to-use
+ * sublayers and sticky sublayers.
  */
-export function stickySubLayerKeys(subLayers: SubLayers): KeyCode[] {
-  return (Object.keys(subLayers) as KeyCode[]).filter((key) =>
-    isStickyLayer(subLayers[key]!),
-  );
-}
+export function createLayerSubLayers(subLayers: SubLayers): KarabinerRules[] {
+  const holdSubLayerKeys: KeyCode[] = [];
 
-/**
- * Create all layer sublayers. Sublayers wrapped in `sticky(...)` get sticky
- * behavior; the rest are hold-to-use. Each mode is built as its own group so that,
- * within a group, only one sublayer can be active at a time.
- */
-export function createLayerSubLayers(
-  subLayers: SubLayers,
-  layerVariableName: string = "layer",
-): KarabinerRules[] {
-  type Group = { [key_code in KeyCode]?: LayerCommand | LayerKeySublayer };
-  const nonSticky: Group = {};
-  const stickyLayers: Group = {};
-  for (const [key, value] of Object.entries(subLayers)) {
-    if (isStickyLayer(value)) {
-      stickyLayers[key as KeyCode] = value.sticky;
-    } else {
-      nonSticky[key as KeyCode] = value;
+  const rules = Object.entries(subLayers).map(([k, value]): KarabinerRules => {
+    const key = k as KeyCode;
+    if (isLayerCommand(value)) {
+      return {
+        description: `Action Layer + ${key}`,
+        manipulators: [
+          {
+            ...value,
+            type: "basic",
+            from: { key_code: key, modifiers: { optional: ["any"] } },
+            conditions: [
+              layerIsHeld,
+              subLayerIs(NO_SUBLAYER),
+              ...(value.conditions ?? []),
+            ],
+          },
+        ],
+      };
     }
-  }
 
-  return [
-    ...buildSubLayers(nonSticky, layerVariableName, false),
-    ...buildSubLayers(stickyLayers, layerVariableName, true),
-  ];
-}
+    if (!value.sticky) holdSubLayerKeys.push(key);
+    return {
+      description: `Action Layer ${value.sticky ? "sticky " : ""}sublayer "${key}"`,
+      manipulators: createSubLayer(key, value),
+    };
+  });
 
-/**
- * Shared builder for one group of sublayers. `sticky` selects sticky vs. hold-to-use
- * behavior for each nested sublayer. All sublayer variables in the group are threaded
- * through so only one activates at a time.
- */
-function buildSubLayers(
-  subLayers: { [key_code in KeyCode]?: LayerCommand | LayerKeySublayer },
-  layerVariableName: string,
-  sticky: boolean,
-): KarabinerRules[] {
-  const allSubLayerVariables = (Object.keys(subLayers) as KeyCode[]).map(
-    (sublayer_key) => generateSubLayerVariableName(sublayer_key),
-  );
-
-  return Object.entries(subLayers).map(([key, value]) =>
-    isLayerCommand(value)
-      ? {
-          description: `${getLayerKeyName(layerVariableName)} + ${key}`,
-          manipulators: [
-            {
-              ...value,
-              type: "basic" as const,
-              from: {
-                key_code: key as KeyCode,
-                modifiers: {
-                  optional: ["any"],
-                },
-              },
-              conditions: [
-                {
-                  type: "variable_if",
-                  name: layerVariableName,
-                  value: 1,
-                },
-                ...allSubLayerVariables.map((subLayerVariable) => ({
-                  type: "variable_if" as const,
-                  name: subLayerVariable,
-                  value: 0,
-                })),
-                ...(value.conditions ?? []),
-              ],
-            },
-          ],
-        }
-      : {
-          description: sticky
-            ? `${getLayerKeyName(layerVariableName)} sticky sublayer "${key}"`
-            : `${getLayerKeyName(layerVariableName)} sublayer "${key}"`,
-          manipulators: createSubLayer(
-            key as KeyCode,
-            value,
-            allSubLayerVariables,
-            layerVariableName,
-            sticky,
-          ),
-        },
-  );
-}
-
-export function generateSubLayerVariableName(key: KeyCode) {
-  return `layer_sublayer_${key}`;
-}
-
-function getLayerKeyName(layerVariableName: string): string {
-  return layerVariableName === "action_layer" ? "Action Layer" : "Layer Key";
+  return [...rules, createStickyCancelRule(holdSubLayerKeys)];
 }
 
 /**
@@ -293,15 +281,42 @@ export function consumer(
 }
 
 /**
- * Shortcut for "open" shell command
+ * Send a generic desktop usage, e.g. do_not_disturb.
  */
-export function open(...what: string[]): LayerCommand {
+export function genericDesktop(
+  generic_desktop: GenericDesktopKeyCode,
+  description?: string,
+): LayerCommand {
   return {
-    to: what.map((w) => ({
-      shell_command: `open ${w}`,
-    })),
-    description: `Open ${what.join(" & ")}`,
+    to: [{ generic_desktop }],
+    ...(description !== undefined && { description }),
   };
+}
+
+/**
+ * Shortcut for "open" shell command. `description` is what the keymap and the
+ * on-screen hint show.
+ */
+export function open(
+  what: string,
+  description: string = `Open ${what}`,
+): LayerCommand {
+  return { to: [{ shell_command: `open ${what}` }], description };
+}
+
+/**
+ * Open/activate the default web browser, whichever one macOS is set to. Looked up on
+ * every press, so changing the default in System Settings needs no rebuild.
+ */
+export function defaultBrowser(): LayerCommand {
+  const lookup =
+    'ObjC.import("AppKit"); ' +
+    "$.NSWorkspace.sharedWorkspace.URLForApplicationToOpenURL(" +
+    '$.NSURL.URLWithString("https://example.com")).path.js';
+  return open(
+    `-a "$(osascript -l JavaScript -e '${lookup}')"`,
+    "Default browser",
+  );
 }
 
 /**
@@ -329,6 +344,14 @@ export function shell(
   };
 }
 
+/** "top-half" -> "Top Half" */
+function titleCase(name: string): string {
+  return name
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
 /**
  * Shortcut for managing window sizing
  */
@@ -340,7 +363,7 @@ export function window(name: string): LayerCommand {
         shell_command: `open -g raycast://extensions/raycast/window-management/${name}`,
       },
     ],
-    description: `Window: ${name}`,
+    description: `Window: ${titleCase(name)}`,
   };
 }
 
@@ -350,7 +373,7 @@ export function window(name: string): LayerCommand {
  * /System/Applications). For a shell-free native launch, use `appById` instead.
  */
 export function app(name: string): LayerCommand {
-  return open(`-a '${name}.app'`);
+  return open(`-a '${name}.app'`, name);
 }
 
 /**
@@ -363,7 +386,7 @@ export function appById(
 ): LayerCommand {
   return {
     to: [{ software_function: { open_application: { bundle_identifier } } }],
-    description: `Open ${name ?? bundle_identifier}`,
+    description: name ?? bundle_identifier,
   };
 }
 
@@ -411,58 +434,4 @@ export function focusedRoleIs(role: string): Conditions {
  */
 export function frontmostAppIs(...bundle_identifiers: string[]): Conditions {
   return { type: "frontmost_application_if", bundle_identifiers };
-}
-
-/**
- * Generate rules to deactivate a sticky sublayer when unmapped keys are pressed
- */
-function generateDeactivationRules(
-  subLayerVariableName: string,
-  mappedKeys: KeyCode[],
-): Manipulator[] {
-  // Keys that should deactivate the layer if not mapped
-  const cancelKeys: KeyCode[] = [
-    "spacebar",
-    "escape",
-    "caps_lock",
-    "tab",
-    "delete_or_backspace",
-    "up_arrow",
-    "down_arrow",
-    "left_arrow",
-    "right_arrow",
-    "return_or_enter",
-  ];
-
-  // Only create deactivation rules for keys that aren't mapped in this sublayer
-  const unmappedKeys = cancelKeys.filter((key) => !mappedKeys.includes(key));
-
-  return unmappedKeys.map(
-    (key): Manipulator => ({
-      description: `Deactivate sticky sublayer on unmapped key: ${key}`,
-      type: "basic",
-      from: {
-        key_code: key,
-        modifiers: {
-          optional: ["any"],
-        },
-      },
-      to: [
-        // Only deactivate the sublayer, don't send the key again to avoid conflicts with MT behavior
-        {
-          set_variable: {
-            name: subLayerVariableName,
-            value: 0,
-          },
-        },
-      ],
-      conditions: [
-        {
-          type: "variable_if",
-          name: subLayerVariableName,
-          value: 1,
-        },
-      ],
-    }),
-  );
 }
