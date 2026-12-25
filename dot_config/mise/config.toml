@@ -1,8 +1,12 @@
 [tools]
-deno = "latest"
-node = {version = "lts", postinstall = "corepack enable"}
-python = ["3.12", "3.11"]
+go = "latest"
+node = "lts"
+pnpm = "12"
+python = "latest"
+zig = "0.17"
 
 [settings]
+experimental = true
 minimum_release_age = "3d"
-python.uv_venv_auto = "source"
+python.uv_venv_auto = true
+idiomatic_version_file_enable_tools = ["python"]

@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
 gui:
+  # authorColors:
+  #   "*": "#f3be7c"
   nerdFontsVersion: "3"
   showCommandLog: false
-  authorColors:
-    "*": "#f3be7c"
   theme:
     activeBorderColor:
       - "#aeaed1"
@@ -27,7 +27,8 @@ gui:
     defaultFgColor:
       - "#cdcdcd"
 git:
-  pagers:
-    - pager: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --syntax-theme="vague" --tabs 4
-    - pager: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --syntax-theme="vague" --tabs 4 --side-by-side
-    - externalDiffCommand: difft --color=always --display=inline
+  diffRenderers:
+    - command: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --syntax-theme="vague" --tabs 4
+    - command: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --syntax-theme="vague" --tabs 4 --side-by-side
+    - command: difft --color=always --display=inline
+      type: extDiff

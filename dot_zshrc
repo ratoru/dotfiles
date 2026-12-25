@@ -73,10 +73,11 @@ prompt pure
 # ---------------------------------------
 # Tool integrations
 # ---------------------------------------
+eval "$(mise activate zsh)"
+
 # evalcache (loaded above via antidote) caches each `eval "$(... )"` to disk so it
 # doesn't fork a subprocess on every startup. Run `_evalcache_clear` after upgrading
 # these tools — wired into the `update` alias.
-_evalcache mise activate zsh      # mise: runtime/tool version manager (shims + hooks)
 _evalcache zoxide init zsh        # zoxide: smarter `cd` / directory jumping
 _evalcache fzf --zsh              # fzf: fuzzy-finder key bindings + completion
 _evalcache jj util completion zsh # jj: Jujutsu VCS completions
@@ -87,6 +88,9 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 bindkey -M vicmd 'k' history-substring-search-up
 bindkey -M vicmd 'j' history-substring-search-down
+
+# User-installed CLI tools (uv tool, pipx, etc.)
+export PATH="$HOME/.local/bin:$PATH"
 
 # ---------------------------------------
 # Syntax highlighting — MUST be the last line (after compinit/bindkeys).

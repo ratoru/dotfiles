@@ -7,3 +7,5 @@ README.md
 **/zed/embeddings
 **/zed/prompts
 **/karabiner/automatic_backups
+**/karabiner/node_modules
+Brewfile
