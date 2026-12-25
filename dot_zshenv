@@ -4,3 +4,10 @@ export XDG_CONFIG_HOME="$HOME/.config"
 # Set editor to nvim
 export VISUAL="nvim"
 export EDITOR="$VISUAL"
+
+# Rex sets REX_BIN_DIR in its terminals but doesn't add it to PATH. Claude Code's
+# Rex hook needs `rex` to make sessions resumable. This is here rather than in
+# .zshrc because Rex can start programs from a non-interactive login shell.
+if [[ -n "$REX_BIN_DIR" && ":$PATH:" != *":$REX_BIN_DIR:"* ]]; then
+  export PATH="$PATH:$REX_BIN_DIR"
+fi

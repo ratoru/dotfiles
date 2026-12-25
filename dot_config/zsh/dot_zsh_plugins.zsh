@@ -8,3 +8,4 @@ fpath+=( "$HOME/Library/Caches/antidote/github.com/zsh-users/zsh-history-substri
 source "$HOME/Library/Caches/antidote/github.com/zsh-users/zsh-history-substring-search/zsh-history-substring-search.plugin.zsh"
 fpath+=( "$HOME/Library/Caches/antidote/github.com/mroth/evalcache" )
 source "$HOME/Library/Caches/antidote/github.com/mroth/evalcache/evalcache.plugin.zsh"
+export PATH="$HOME/Library/Caches/antidote/github.com/romkatv/zsh-bench:$PATH"

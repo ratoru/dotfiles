@@ -105,17 +105,41 @@ function ghosttyc {
       --bind="enter:become:$CMD"
 }
 
-# Launch a new project in Ghostty, using zoxide to find the directory.
+# Launch a project in a new Rex session, using zoxide to find the directory.
+# Opens four tabs: claude, nvim, lazygit, and a shell split in two. Programs are
+# typed into a shell, so quitting one leaves you at a prompt.
 p() {
-  # Use XDG_CONFIG_HOME, or fall back to ~/.config if it's unset
-  local config_root="${XDG_CONFIG_HOME:-$HOME/.config}"
-  local target_dir=$(zoxide query "$1")
-
-  if [ -n "$target_dir" ]; then
-    osascript "$config_root/ghostty/project-setup.applescript" "$target_dir"
-  else
+  local target_dir created session block tab
+  target_dir=$(zoxide query "$1" 2>/dev/null)
+  if [[ -z "$target_dir" ]]; then
     echo "No match found in zoxide for: $1"
+    return 1
   fi
+
+  # Fall back to the installed server's CLI when `rex` isn't on PATH.
+  local rex="${commands[rex]:-$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex}"
+
+  created=$("$rex" new "${target_dir:t}" -c "$target_dir" --window claude --json) || return
+  session=$(jq -er '.session_id' <<<"$created") || return
+  block=$(jq -er '.initial_windows[0].block_ids[0]' <<<"$created") || return
+  "$rex" send -s "$session" -b "$block" claude
+  "$rex" send-key -s "$session" -b "$block" enter
+
+  for tab in nvim lazygit shell; do
+    created=$("$rex" window new "$tab" -s "$session" -c "$target_dir" --focus=false --json) || return
+    block=$(jq -er '.block_ids[0]' <<<"$created") || return
+    if [[ "$tab" == shell ]]; then
+      "$rex" split -s "$session" -b "$block" -c "$target_dir" --focus=false >/dev/null
+    else
+      "$rex" send -s "$session" -b "$block" "$tab"
+      "$rex" send-key -s "$session" -b "$block" enter
+    fi
+  done
+
+  # Switching the app to the new session needs Remote Control enabled in Rex.
+  open -a Rex
+  "$rex" do session.select session_id="$session" &>/dev/null ||
+    echo "Created Rex session '${target_dir:t}'. Select it in Rex, or turn on Remote Control (Settings > General) to switch automatically."
 }
 
 # Show most used commands
