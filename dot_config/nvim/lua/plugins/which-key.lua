@@ -26,7 +26,6 @@ local opts = {
     { '<leader>t', group = 'Toggle' },
     { '<leader>x', group = 'Diagnostic' },
     { '<leader>z', group = 'Zettelkasten', icon = '' },
-    { '<leader>R', group = 'Http' },
     -- { 'gr', group = 'LSP Actions', mode = { 'n' } },
   },
 }

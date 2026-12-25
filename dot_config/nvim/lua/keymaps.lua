@@ -1,9 +1,15 @@
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
--- Clear highlights on search when pressing <Esc> in normal mode
---  See `:help hlsearch`
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+-- Clear search highlights and multicursors when pressing <Esc> in normal mode
+--  See `:help hlsearch` and `:help multicursor`. Neovim's default for this is <C-l>,
+--  which is used for window navigation below. `gQ` restores the cursors.
+vim.keymap.set(
+  'n',
+  '<Esc>',
+  '<Cmd>nohlsearch<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)<CR>',
+  { desc = 'Clear search highlights and multicursors' }
+)
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Diagnostics location list' })

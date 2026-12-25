@@ -46,6 +46,7 @@ The plugins I added can be found in `/lua/plugins`. Some that stand out:
 - `oil.nvim`. - file explorer with great interface.
 - `flash.nvim`. - jump to any letter combination.
 - `grapple`. - fast switching between buffers.
+- [Rex](https://www.superlogical.com/rex/docs/what-is-rex) session auto-saving.
 
 Additionally, I added some `mini` plugins in `init.lua`.
 
@@ -90,7 +91,7 @@ rm -rf ~/.config/nvim ~/.local/share/nvim ~/.local/state/nvim ~/.cache/nvim
 - The most impactful thing you can do is getting good at vim motions. All this setup is largely for fun.
 - Take some time to read [LazyVim for Ambitious Devs](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-1/) and [You don't grok Vi](https://stackoverflow.com/questions/1218390/what-is-your-most-productive-shortcut-with-vim/1220118#1220118).
 - Read the [window docs](https://neovim.io/doc/user/windows.html) to understand what buffers and windows are.
-- Run `:lua vim.pack.update()` to review and apply plugin updates (`:w` to confirm, `:q` to cancel), and `:checkhealth vim.pack` if something looks off. After updating, run `chezmoi re-add ~/.config/nvim/nvim-pack-lock.json`.
+- Press `u` on the dashboard or run `:packupdate` to review and apply plugin updates (`:w` to confirm, `:q` to cancel), and `:checkhealth vim.pack` if something looks off. After updating, run `chezmoi re-add ~/.config/nvim/nvim-pack-lock.json`.
 - Run `:Mason` to permanently delete LSPs you installed.
 - Commands (starting with `:`) can be autocompleted using `tab`.
 - Explore the keymaps by pressing `space` and reading all the options.

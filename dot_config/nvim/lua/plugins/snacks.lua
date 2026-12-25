@@ -5,8 +5,17 @@ vim.pack.add { 'https://github.com/folke/snacks.nvim' }
 ---@type snacks.Config
 local opts = {
   dashboard = {
-    -- Keep snacks' default buttons + icons; just route their pickers to fzf-lua.
+    -- Snacks' default buttons + icons with an update button instead of Lazy. Route their pickers to fzf-lua.
     preset = {
+      keys = {
+        { icon = ' ', key = 'f', desc = 'Find File', action = ":lua Snacks.dashboard.pick('files')" },
+        { icon = ' ', key = 'n', desc = 'New File', action = ':ene | startinsert' },
+        { icon = ' ', key = 'g', desc = 'Find Text', action = ":lua Snacks.dashboard.pick('live_grep')" },
+        { icon = ' ', key = 'r', desc = 'Recent Files', action = ":lua Snacks.dashboard.pick('oldfiles')" },
+        { icon = ' ', key = 'c', desc = 'Config', action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+        { icon = '󰚰 ', key = 'u', desc = 'Update Plugins', action = ':packupdate' },
+        { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
+      },
       pick = function(cmd, opts)
         -- "Recent Files" (r) -> frecency; everything else -> matching fzf-lua picker
         if cmd == 'oldfiles' then

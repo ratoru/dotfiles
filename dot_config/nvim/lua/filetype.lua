@@ -7,7 +7,6 @@ vim.filetype.add {
     ['tsconfig*.json'] = 'jsonc',
   },
   extension = {
-    ['http'] = 'http',
     ['mdx'] = 'markdown.mdx',
   },
 }

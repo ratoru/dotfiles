@@ -53,7 +53,7 @@ local opts = {
       return 0
     end,
     providers = {
-      copilot = {
+      copilot = ai_enabled and {
         name = 'copilot',
         module = 'blink-copilot',
         score_offset = 100,
@@ -62,7 +62,7 @@ local opts = {
           max_completions = 3,
           max_attempts = 4,
         },
-      },
+      } or nil,
       lazydev = { module = 'lazydev.integrations.blink', score_offset = 99 },
       -- Can add config to put buffer source at a lower priority
     },

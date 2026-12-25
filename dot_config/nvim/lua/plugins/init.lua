@@ -3,9 +3,10 @@
 --  Each module calls `vim.pack.add()` for its own plugins, then sets them up.
 --  Order matters: dependencies must be required before their dependents.
 --
---  Update plugins:   :lua vim.pack.update()
---  Inspect state:    :lua vim.pack.update(nil, { offline = true })
---  Remove a plugin:  delete its require below, then :lua vim.pack.del({ 'name' })
+--  Update plugins:   :packupdate (or `u` on the dashboard)
+--  Inspect state:    :packupdate ++offline
+--  Undo an update:   restore nvim-pack-lock.json, then :packupdate ++lockfile
+--  Remove a plugin:  delete its require below, restart, then :packdel name
 --  Health:           :checkhealth vim.pack
 
 -- Load a plugin module after startup (once the first screen is drawn).

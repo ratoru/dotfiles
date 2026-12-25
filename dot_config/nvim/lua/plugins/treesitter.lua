@@ -7,6 +7,10 @@ vim.pack.add {
 ---@param buf integer
 ---@param language string
 local function treesitter_attach(buf, language)
+  -- the buffer can be gone by the time an async parser install finishes
+  if not vim.api.nvim_buf_is_valid(buf) then
+    return
+  end
   -- check if parser exists before starting highlighter
   if not vim.treesitter.language.add(language) then
     return
@@ -18,9 +22,11 @@ local function treesitter_attach(buf, language)
   -- for more info on folds see `:help folds`
   -- vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 
-  -- enables treesitter based indentation
+  -- enables treesitter based indentation, for languages that support it
   -- `buf`, not the current buffer: this can run later from an async parser install.
-  vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  if vim.treesitter.query.get(language, 'indents') then
+    vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  end
 end
 
 local available_parsers = require('nvim-treesitter.config').get_available()
@@ -39,6 +45,9 @@ vim.api.nvim_create_autocmd('FileType', {
     elseif vim.tbl_contains(available_parsers, language) then
       -- parser is not installed but available install it first then attach
       require('nvim-treesitter').install(language):await(function() treesitter_attach(buf, language) end)
+    else
+      -- parser may come from Neovim itself or another plugin
+      treesitter_attach(buf, language)
     end
   end,
 })
