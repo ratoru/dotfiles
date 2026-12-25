@@ -62,6 +62,11 @@ local opts = {
   scratch = { enabled = true },
   toggle = {},
 }
+
+-- Rex supports the kitty graphics protocol, but snacks doesn't know it yet.
+if vim.env.TERM_PROGRAM == 'rex' then
+  vim.env.SNACKS_GHOSTTY = '1'
+end
 require('snacks').setup(opts)
 
 -- Lets LSP clients know that a file has been renamed
