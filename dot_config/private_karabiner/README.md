@@ -25,7 +25,7 @@ See [`KEYMAP.md`](./KEYMAP.md) for the full keymap.
 
 ### Install
 
-Make sure you have [Karabiner Elements](https://karabiner-elements.pqrs.org/) and `deno` installed. Then store your config in one of the following places.
+Make sure you have [Karabiner Elements](https://karabiner-elements.pqrs.org/) and [Node.js](https://nodejs.org/) 24.2 or newer installed. Then store your config in one of the following places.
 
 - **Option 1**: Keep this config in `~/.config/karabiner/`.
 - **Option 2**:
@@ -38,20 +38,26 @@ Make sure you have [Karabiner Elements](https://karabiner-elements.pqrs.org/) an
 ### Commands
 
 ```bash
+# Install the formatter, linter and type checker (not needed to build)
+npm install
+
 # Build config (generates karabiner.json)
-deno task build
+npm run build
 
 # Watch mode (rebuilds on changes)
-deno task watch
+npm run watch
 
 # Regenerate the keymap doc (KEYMAP.md)
-deno task docs
+npm run docs
 
 # Format code
-deno fmt
+npm run format
 
 # Lint code
-deno lint
+npm run lint
+
+# Check types
+npm run typecheck
 ```
 
 Edit `rules.ts`, run build, and your changes are live in Karabiner Elements.

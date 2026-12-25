@@ -1,4 +1,4 @@
-import {
+import type {
   Conditions,
   ConsumerKeyCode,
   KarabinerRules,
@@ -77,21 +77,25 @@ function createSubLayer(
       key_code: sublayer_key,
       modifiers: { optional: ["any"] },
     },
-    ...(sticky ? {} : {
-      to_after_key_up: [
-        { set_variable: { name: subLayerVariableName, value: 0 } },
-      ],
-    }),
+    ...(sticky
+      ? {}
+      : {
+          to_after_key_up: [
+            { set_variable: { name: subLayerVariableName, value: 0 } },
+          ],
+        }),
     to: [{ set_variable: { name: subLayerVariableName, value: 1 } }],
     conditions: [
       ...otherSublayersInactive,
       { type: "variable_if", name: layerVariableName, value: 1 },
       ...(sticky
-        ? [{
-          type: "variable_if" as const,
-          name: subLayerVariableName,
-          value: 0,
-        }]
+        ? [
+            {
+              type: "variable_if" as const,
+              name: subLayerVariableName,
+              value: 0,
+            },
+          ]
         : []),
     ],
   };
@@ -108,11 +112,11 @@ function createSubLayer(
       },
       ...(sticky
         ? {
-          to: [
-            ...(commands[command_key]!.to || []),
-            { set_variable: { name: subLayerVariableName, value: 0 } },
-          ],
-        }
+            to: [
+              ...(commands[command_key]!.to || []),
+              { set_variable: { name: subLayerVariableName, value: 0 } },
+            ],
+          }
         : {}),
       conditions: [
         { type: "variable_if", name: subLayerVariableName, value: 1 },
@@ -127,9 +131,9 @@ function createSubLayer(
     // Sticky sublayers also cancel themselves on any unmapped "escape" key.
     ...(sticky
       ? generateDeactivationRules(
-        subLayerVariableName,
-        Object.keys(commands) as KeyCode[],
-      )
+          subLayerVariableName,
+          Object.keys(commands) as KeyCode[],
+        )
       : []),
   ];
 }
@@ -163,7 +167,7 @@ function isLayerCommand(
  */
 export function stickySubLayerKeys(subLayers: SubLayers): KeyCode[] {
   return (Object.keys(subLayers) as KeyCode[]).filter((key) =>
-    isStickyLayer(subLayers[key]!)
+    isStickyLayer(subLayers[key]!),
   );
 }
 
@@ -210,45 +214,45 @@ function buildSubLayers(
   return Object.entries(subLayers).map(([key, value]) =>
     isLayerCommand(value)
       ? {
-        description: `${getLayerKeyName(layerVariableName)} + ${key}`,
-        manipulators: [
-          {
-            ...value,
-            type: "basic" as const,
-            from: {
-              key_code: key as KeyCode,
-              modifiers: {
-                optional: ["any"],
+          description: `${getLayerKeyName(layerVariableName)} + ${key}`,
+          manipulators: [
+            {
+              ...value,
+              type: "basic" as const,
+              from: {
+                key_code: key as KeyCode,
+                modifiers: {
+                  optional: ["any"],
+                },
               },
+              conditions: [
+                {
+                  type: "variable_if",
+                  name: layerVariableName,
+                  value: 1,
+                },
+                ...allSubLayerVariables.map((subLayerVariable) => ({
+                  type: "variable_if" as const,
+                  name: subLayerVariable,
+                  value: 0,
+                })),
+                ...(value.conditions ?? []),
+              ],
             },
-            conditions: [
-              {
-                type: "variable_if",
-                name: layerVariableName,
-                value: 1,
-              },
-              ...allSubLayerVariables.map((subLayerVariable) => ({
-                type: "variable_if" as const,
-                name: subLayerVariable,
-                value: 0,
-              })),
-              ...(value.conditions ?? []),
-            ],
-          },
-        ],
-      }
+          ],
+        }
       : {
-        description: sticky
-          ? `${getLayerKeyName(layerVariableName)} sticky sublayer "${key}"`
-          : `${getLayerKeyName(layerVariableName)} sublayer "${key}"`,
-        manipulators: createSubLayer(
-          key as KeyCode,
-          value,
-          allSubLayerVariables,
-          layerVariableName,
-          sticky,
-        ),
-      }
+          description: sticky
+            ? `${getLayerKeyName(layerVariableName)} sticky sublayer "${key}"`
+            : `${getLayerKeyName(layerVariableName)} sublayer "${key}"`,
+          manipulators: createSubLayer(
+            key as KeyCode,
+            value,
+            allSubLayerVariables,
+            layerVariableName,
+            sticky,
+          ),
+        },
   );
 }
 
@@ -333,8 +337,7 @@ export function window(name: string): LayerCommand {
     to: [
       {
         // shell_command: `open -g rectangle://execute-action?name=${name}`,
-        shell_command:
-          `open -g raycast://extensions/raycast/window-management/${name}`,
+        shell_command: `open -g raycast://extensions/raycast/window-management/${name}`,
       },
     ],
     description: `Window: ${name}`,
@@ -369,11 +372,13 @@ export function appById(
  */
 export function previousApp(index = 1): LayerCommand {
   return {
-    to: [{
-      software_function: {
-        open_application: { frontmost_application_history_index: index },
+    to: [
+      {
+        software_function: {
+          open_application: { frontmost_application_history_index: index },
+        },
       },
-    }],
+    ],
     description: `Switch to previous app (${index})`,
   };
 }
@@ -432,30 +437,32 @@ function generateDeactivationRules(
   // Only create deactivation rules for keys that aren't mapped in this sublayer
   const unmappedKeys = cancelKeys.filter((key) => !mappedKeys.includes(key));
 
-  return unmappedKeys.map((key): Manipulator => ({
-    description: `Deactivate sticky sublayer on unmapped key: ${key}`,
-    type: "basic",
-    from: {
-      key_code: key,
-      modifiers: {
-        optional: ["any"],
-      },
-    },
-    to: [
-      // Only deactivate the sublayer, don't send the key again to avoid conflicts with MT behavior
-      {
-        set_variable: {
-          name: subLayerVariableName,
-          value: 0,
+  return unmappedKeys.map(
+    (key): Manipulator => ({
+      description: `Deactivate sticky sublayer on unmapped key: ${key}`,
+      type: "basic",
+      from: {
+        key_code: key,
+        modifiers: {
+          optional: ["any"],
         },
       },
-    ],
-    conditions: [
-      {
-        type: "variable_if",
-        name: subLayerVariableName,
-        value: 1,
-      },
-    ],
-  }));
+      to: [
+        // Only deactivate the sublayer, don't send the key again to avoid conflicts with MT behavior
+        {
+          set_variable: {
+            name: subLayerVariableName,
+            value: 0,
+          },
+        },
+      ],
+      conditions: [
+        {
+          type: "variable_if",
+          name: subLayerVariableName,
+          value: 1,
+        },
+      ],
+    }),
+  );
 }

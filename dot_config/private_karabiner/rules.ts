@@ -1,19 +1,38 @@
-import { KarabinerRules } from "./types.ts";
+import { writeFileSync } from "node:fs";
+import type { KarabinerRules } from "./types.ts";
 import {
   app,
   consumer,
   createLayerSubLayers,
   generateSubLayerVariableName,
+  type LayerCommand,
   mapTo,
   open,
+  // biome-ignore lint/correctness/noUnusedImports: kept handy for new mappings
   shell as _shell,
   sticky,
   stickySubLayerKeys,
-  SubLayers,
+  type SubLayers,
   window,
 } from "./utils.ts";
 
+// obsidian:// URIs (native + Advanced URI plugin) address the vault by this internal
+// ID; the `obsidian` CLI addresses it by name instead.
 const OBSIDIAN_VAULT = "303fb300701cd23b";
+const OBSIDIAN_VAULT_NAME = "Notes";
+const OBSIDIAN_CLI = "/Applications/Obsidian.app/Contents/MacOS/obsidian";
+
+// Full path because Karabiner's shell_command runs under its own launchd agent,
+// which doesn't source .zprofile (where `obsidian` gets added to PATH). The CLI's
+// own `open` flag only opens the file inside the app; unlike `open obsidian://...`
+// (which goes through Launch Services), it doesn't raise the app's window, so we
+// chain an explicit `open -a Obsidian` to actually bring it to the foreground.
+function obsidian(args: string, description: string): LayerCommand {
+  return {
+    to: [{ shell_command: `${OBSIDIAN_CLI} ${args} && open -a Obsidian` }],
+    description,
+  };
+}
 
 // Every Right Command (action layer) mapping lives in this single map. Direct
 // mappings (e.g. j -> left arrow) sit next to sublayers (e.g. w -> Window). Wrap a
@@ -21,9 +40,10 @@ const OBSIDIAN_VAULT = "303fb300701cd23b";
 // unwrapped for hold-to-use. The caps-lock escape hatch below derives the list of
 // sticky sublayers from this map automatically, so that is the only edit needed.
 export const actionLayer: SubLayers = {
-  // Obsidian URIs need to be quoted since the URI format is non-standard.
-  spacebar: open(
-    `"obsidian://adv-uri?vault=${OBSIDIAN_VAULT}&commandid=zk-prefixer"`,
+  // Create a unique (zk-timestamped, journal-templated) note and focus Obsidian.
+  spacebar: obsidian(
+    `unique open vault="${OBSIDIAN_VAULT_NAME}"`,
+    "Create unique note",
   ),
 
   // w = "Window"
@@ -49,11 +69,7 @@ export const actionLayer: SubLayers = {
     ),
     open_bracket: mapTo("open_bracket", ["right_command"], "Window: Back"),
     // Note: No literal connection. Both f and n are already taken.
-    close_bracket: mapTo(
-      "close_bracket",
-      ["right_command"],
-      "Window: Forward",
-    ),
+    close_bracket: mapTo("close_bracket", ["right_command"], "Window: Forward"),
 
     m: window("first-third"),
     comma: window("center-third"),
@@ -151,13 +167,30 @@ export const actionLayer: SubLayers = {
 
   // n = "Notes"
   n: sticky({
-    // Add to unique note
-    a: open(
-      `"obsidian://adv-uri?vault=${OBSIDIAN_VAULT}&commandid=zk-prefixer"`,
-    ),
+    // Create a unique (templated) note, then append the clipboard to it, keeping
+    // the template's frontmatter intact instead of replacing it with `content=`.
+    a: {
+      to: [
+        {
+          shell_command:
+            `f=$(${OBSIDIAN_CLI} unique open vault="${OBSIDIAN_VAULT_NAME}") && ` +
+            `${OBSIDIAN_CLI} append path="$f" content="$(pbpaste)" vault="${OBSIDIAN_VAULT_NAME}" && ` +
+            `open -a Obsidian`,
+        },
+      ],
+      description: "Create unique note, append clipboard",
+    },
+    // Open today's daily note
+    d: obsidian(`daily vault="${OBSIDIAN_VAULT_NAME}"`, "Open daily note"),
     // Find notes
-    f: open(
-      `"obsidian://adv-uri?vault=${OBSIDIAN_VAULT}&commandid=switcher%3Aopen"`,
+    f: obsidian(
+      `command id="switcher:open" vault="${OBSIDIAN_VAULT_NAME}"`,
+      "Find notes",
+    ),
+    // Search notes (Omnisearch modal, not the sidebar-only core Search plugin)
+    s: obsidian(
+      `command id="omnisearch:show-modal" vault="${OBSIDIAN_VAULT_NAME}"`,
+      "Search notes",
     ),
     // Open "C"ontact note
     c: open(
@@ -179,7 +212,7 @@ export const actionLayer: SubLayers = {
     m: app("Spotify"),
     n: app("Notion"),
     s: app("Slack"),
-    t: app("Ghostty"),
+    t: app("Rex"),
     v: app("FaceTime"),
     w: app("WhatsApp"),
     z: app("zoom.us"),
@@ -190,15 +223,11 @@ export const actionLayer: SubLayers = {
     c: open(
       "raycast://extensions/thomas/color-picker/pick-color?launchType=background",
     ),
-    e: open(
-      "raycast://extensions/raycast/emoji-symbols/search-emoji-symbols",
-    ),
+    e: open("raycast://extensions/raycast/emoji-symbols/search-emoji-symbols"),
     p: open(
       "raycast://extensions/raycast/raycast/confetti?launchType=background",
     ),
-    h: open(
-      "raycast://extensions/raycast/clipboard-history/clipboard-history",
-    ),
+    h: open("raycast://extensions/raycast/clipboard-history/clipboard-history"),
     1: open(
       "raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-1",
     ),
@@ -337,6 +366,6 @@ const config = {
 // side effect). Output path is configurable so the same script serves both the
 // chezmoi source (private_karabiner.json, deployed as karabiner.json) and in-place.
 if (import.meta.main) {
-  const outFile = Deno.args[0] ?? "karabiner.json";
-  await Deno.writeTextFile(outFile, JSON.stringify(config, null, 2) + "\n");
+  const outFile = process.argv[2] ?? "karabiner.json";
+  writeFileSync(outFile, JSON.stringify(config, null, 2) + "\n");
 }
