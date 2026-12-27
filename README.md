@@ -2,7 +2,7 @@
 
 These dotfiles are designed to strike a good balance between minimalism and great features.
 
-![preview](./imgs/ghostty-setup.png)
+![preview](./imgs/rex-setup.png)
 
 ## ⚡Getting Started
 
@@ -20,7 +20,7 @@ For my complete setup read [Developing in the Terminal](https://ratoru.com/blog/
 
 - [chezmoi](https://www.chezmoi.io/) for dotfile management.
 - [nvim](./dot_config/nvim/) as primary editor. Configured using `kickstart`.
-- [ghostty](./dot_config/ghostty/) as a configurable, cross-platform terminal. I added support for changing the font and theme on the fly.
+- [rex](./dot_config/rex/) as a terminal with a built-in multiplexer. I added support for resuming Neovim sessions after a restart.
 
 ### Mentioned in `.zshrc`
 
@@ -34,7 +34,7 @@ For my complete setup read [Developing in the Terminal](https://ratoru.com/blog/
 
 ### Fonts
 
-To make Neovim and some of the other CLI tools look good you will need a Nerdfont. Some terminals like Ghostty already have Nerdfont icons packaged. This means you will not need to patch your fonts.
+To make Neovim and some of the other CLI tools look good you will need a Nerdfont. Some terminals like Rex already have Nerdfont icons packaged. This means you will not need to patch your fonts.
 
 - [Iosevka](https://github.com/be5invis/Iosevka/tree/v30.3.3). To use Iosevka, go to the repo, pick the font variant you like (e.g. SS14), and download the term variant. In iTerm pick the Extended variant and use a Nerd Font like Meslo for non ascii characters.
 - [Maple Mono](https://github.com/subframe7536/maple-font). This font is a lot more playful than Iosevka.
