@@ -18,7 +18,8 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.zsh"
+    "command": "~/.claude/statusline.zsh",
+    "refreshInterval": 10
   },
   "extraKnownMarketplaces": {
     "obsidian-skills": {

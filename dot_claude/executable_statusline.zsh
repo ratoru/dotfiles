@@ -1,17 +1,21 @@
 #!/usr/bin/env zsh
 #
-# Claude Code statusline. Edit the *_FG colors below, or the `left+=`/
+# Claude Code statusline. Edit the *_FG colors below, or the `seg[...]`/
 # `right+=` lines in main(), to change segments -- no build step.
 #
-# Layout: left-aligned segments, then rate limit + model/effort pushed
-# flush right using $COLUMNS (falls back to 80 if unset).
+# Layout: left-aligned segments, then rate limits + model/effort pushed
+# flush right using $COLUMNS (set by Claude Code). When the line doesn't
+# fit, segments are dropped in DROP_ORDER.
 #
-# Requires: zsh, git, jq.
+# Requires: zsh, git, jq, Claude Code >= 2.1.251 (for prompt_cache).
 #
-# Wire up in ~/.claude/settings.json:
-#   { "statusLine": { "type": "command", "command": "~/.claude/statusline.zsh" } }
+# Wire up in ~/.claude/settings.json (refreshInterval keeps git state
+# current while the session is idle):
+#   { "statusLine": { "type": "command", "command": "~/.claude/statusline.zsh",
+#                     "refreshInterval": 10 } }
 
 setopt extendedglob
+zmodload zsh/datetime  # EPOCHSECONDS, strftime
 
 # --- palette ---------------------------------------------------------------
 readonly RESET=$'\e[0m'
@@ -24,20 +28,53 @@ readonly ADD_FG=$'\e[38;2;96;96;121m'
 readonly DEL_FG=$'\e[38;2;96;96;121m'
 readonly CTX_FG=$'\e[38;2;243;190;124m'
 readonly CACHE_FG=$'\e[38;2;127;165;99m'
+readonly COLD_FG=$'\e[38;2;216;100;126m'
 readonly RATE_FG=$'\e[38;2;243;190;124m'
 readonly COST_FG=$'\e[38;2;216;100;126m'
+readonly FAST_FG=$'\e[38;2;243;190;124m'
 
 # Nerd-font context bar glyphs, empty (0) to full (7).
 readonly -a CTX_BAR=("󰪞" "󰪟" "󰪠" "󰪡" "󰪢" "󰪣" "󰪤" "󰪥")
 
-# Columns reserved at the right edge for Claude Code's own row chrome
-# (padding, notification badges, verbose token counter) -- not reflected
-# in $COLUMNS. Bump this up if the right cluster still gets clipped.
-readonly -i RIGHT_MARGIN=3
+# Columns to leave free: Claude Code puts spacing on both sides of the row
+# and truncates anything wider than $COLUMNS - 4.
+readonly -i RIGHT_MARGIN=4
 
-# Strips SGR color codes so we can measure a segment's on-screen width.
-strip_ansi() {
-  print -r -- "${1//$'\e'\[[0-9;]#m/}"
+# From this usage % on, show a rate limit's reset time. The 7-day limit is
+# hidden entirely below it.
+readonly -i RATE_HIGH=70
+
+# Left segments in display order, and the order they are dropped in when the
+# line is too wide. Dir, git and context usage always stay.
+readonly -a LEFT_ORDER=(dir git jj lines ctx cache cost)
+readonly -a DROP_ORDER=(lines cost cache jj)
+
+# Sets REPLY to the on-screen width of $1, ignoring SGR color codes.
+visible_width() {
+  local plain=${1//$'\e'\[[0-9;]#m/}
+  REPLY=${(m)#plain}
+}
+
+# 950 -> 950, 82400 -> 82k, 1250000 -> 1.2M
+format_tokens() {
+  local -i n=$1
+  if ((n >= 1000000)); then
+    printf '%d.%dM' $((n / 1000000)) $((n % 1000000 / 100000))
+  elif ((n >= 1000)); then
+    printf '%dk' $((n / 1000))
+  else
+    printf '%d' $n
+  fi
+}
+
+# Prints " →14:30", or " →Thu" if $1 (epoch seconds) is over a day away.
+reset_suffix() {
+  local -i at=${1%%.*}
+  ((at > 0)) || return
+  local fmt='%H:%M' when
+  ((at - EPOCHSECONDS > 86400)) && fmt='%a'
+  strftime -s when "$fmt" $at
+  print -r -- " →${when}"
 }
 
 # Parses `git status --porcelain=v2 --branch` output (passed in as $1).
@@ -100,128 +137,160 @@ jj_segment() {
 }
 
 # Last up-to-3 path components of $1, relative to $HOME, shrunk to fit
-# within half the terminal width.
+# within $2 columns.
 dir_segment() {
   local cwd=$1 rel=$1
-  if [[ -n "$HOME" && "$cwd" == "$HOME"* ]]; then
-    rel=${cwd#$HOME}
+  local -i maxlen=$2
+  if [[ "$cwd" == "$HOME" ]]; then
+    rel="~"
+  elif [[ -n "$HOME" && "$cwd" == "$HOME"/* ]]; then
+    rel=${cwd#$HOME/}
+  elif [[ "$cwd" != / ]]; then
     rel=${rel#/}
   fi
-  rel=${rel#/}
 
-  local -a parts=("${(@s:/:)rel}")
-  local -i n=${#parts} maxlen=$((${COLUMNS:-80} / 2))
-  local -i keep=$((n < 3 ? n : 3))
   local dir=$rel
-  while ((keep >= 1)); do
-    dir="${(j:/:)parts[n-keep+1,n]}"
-    ((${#dir} <= maxlen)) && break
-    ((keep--))
-  done
+  if [[ "$rel" != / ]]; then
+    local -a parts=("${(@s:/:)rel}")
+    local -i n=${#parts}
+    local -i keep=$((n < 3 ? n : 3))
+    while ((keep >= 1)); do
+      dir="${(j:/:)parts[n-keep+1,n]}"
+      ((${#dir} <= maxlen)) && break
+      ((keep--))
+    done
+  fi
   print -r -- "${DIR_FG}${dir}${RESET}"
 }
 
 main() {
   local input=$(cat)
 
-  # Run git (and jj, if installed) in the background so they overlap with
-  # the jq parse below. The $+commands[] check is a hash-table lookup, not
-  # a fork, so it's free even when jj isn't installed.
-  local git_tmp="${TMPDIR:-/tmp}/cc_pure_git.$$"
-  local jj_tmp="${TMPDIR:-/tmp}/cc_pure_jj.$$"
-  trap 'rm -f "$git_tmp" "$jj_tmp"' EXIT
-  { GIT_OPTIONAL_LOCKS=0 git status --porcelain=v2 --branch >"$git_tmp" 2>/dev/null; } &
-  local git_pid=$!
-
-  local jj_pid=0
+  # Start git (and jj, if installed) now so they overlap with the jq parse
+  # below; their output is read from the pipes afterwards. The $+commands[]
+  # check is a hash-table lookup, not a fork.
+  local -i git_fd jj_fd=0
+  exec {git_fd}< <(GIT_OPTIONAL_LOCKS=0 git status --porcelain=v2 --branch 2>/dev/null)
   if (( $+commands[jj] )); then
-    {
-      jj log -r @ --no-graph --ignore-working-copy \
-        -T 'bookmarks ++ "\n" ++ change_id.short(8) ++ "\n"' \
-        >"$jj_tmp" 2>/dev/null
-    } &
-    jj_pid=$!
+    exec {jj_fd}< <(jj log -r @ --no-graph --ignore-working-copy \
+      -T 'bookmarks ++ "\n" ++ change_id.short(8) ++ "\n"' 2>/dev/null)
   fi
 
-  # One jq fork, newline-separated fields into an array. No fallbacks for
-  # missing used_percentage/cache counts -- assumes a recent Claude Code.
+  # One jq fork, one field per line, in the same order as the reads below.
+  # Absent, null and false all become "".
   local -a f=("${(@f)$(jq -r '
-    .model.display_name,
-    (.effort.level // ""),
-    .workspace.current_dir,
-    (.context_window.used_percentage // ""),
-    (.context_window.current_usage.cache_read_input_tokens // 0),
-    (.context_window.current_usage.cache_creation_input_tokens // 0),
-    (.context_window.current_usage.input_tokens // 0),
-    (.cost.total_cost_usd // ""),
-    (.cost.total_lines_added // 0),
-    (.cost.total_lines_removed // 0),
-    (.rate_limits.five_hour.used_percentage // "")
+    .model.display_name // "",
+    .effort.level // "",
+    .fast_mode // "",
+    .workspace.current_dir // "",
+    .context_window.used_percentage // "",
+    .cost.total_cost_usd // "",
+    .cost.total_lines_added // 0,
+    .cost.total_lines_removed // 0,
+    (.prompt_cache | if .caching_observed then
+      .warm // "",
+      .expires_at // 0,
+      ((.hit_ratio // 0) * 100 | round),
+      .recache_tokens_if_cold // 0
+    else "", 0, "", 0 end),
+    .rate_limits.five_hour.used_percentage // "",
+    .rate_limits.five_hour.resets_at // 0,
+    .rate_limits.seven_day.used_percentage // "",
+    .rate_limits.seven_day.resets_at // 0
   ' <<<"$input")}")
 
-  local model=$f[1] effort=$f[2] cwd=$f[3] used_pct=$f[4]
-  local -i cache_read=$f[5] cache_create=$f[6] fresh_input=$f[7]
-  local cost=$f[8]
-  local -i added=$f[9] removed=$f[10]
-  local five_hour=$f[11]
+  local model=$f[1] effort=$f[2] fast=$f[3] cwd=$f[4] used_pct=$f[5] cost=$f[6]
+  local -i added=$f[7] removed=$f[8]
+  local cache_warm=$f[9] cache_expires=$f[10] cache_hit=$f[11] cache_recache=$f[12]
+  local five_hour=$f[13] five_hour_reset=$f[14]
+  local seven_day=$f[15] seven_day_reset=$f[16]
 
-  wait "$git_pid" 2>/dev/null
-  local git_out=$(<"$git_tmp")
+  local git_out=$(<&$git_fd) jj_out=""
+  ((jj_fd)) && jj_out=$(<&$jj_fd)
 
-  local jj_out=""
-  if ((jj_pid)); then
-    wait "$jj_pid" 2>/dev/null
-    jj_out=$(<"$jj_tmp")
-  fi
+  # --- left cluster, keyed by the names in LEFT_ORDER
+  local -A seg=()
 
-  # --- left cluster: cwd, git, jj, changes, context usage, cache hit rate, cost
-  local -a left=()
+  seg[dir]=$(dir_segment "$cwd" $((${COLUMNS:-80} / 2)))
+  seg[git]=$(git_segment "$git_out")
+  seg[jj]=$(jj_segment "$jj_out")
 
-  left+="$(dir_segment "$cwd")"
+  local -a lines=()
+  ((added > 0)) && lines+="${ADD_FG}+${added}${RESET}"
+  ((removed > 0)) && lines+="${DEL_FG}-${removed}${RESET}"
+  seg[lines]="${(j: :)lines}"
 
-  local git_seg=$(git_segment "$git_out")
-  [[ -n "$git_seg" ]] && left+="$git_seg"
-
-  local jj_seg=$(jj_segment "$jj_out")
-  [[ -n "$jj_seg" ]] && left+="$jj_seg"
-
-  ((added > 0)) && left+="${ADD_FG}+${added}${RESET}"
-  ((removed > 0)) && left+="${DEL_FG}-${removed}${RESET}"
-
+  # % of the auto-compact window, so 100% is where compaction kicks in.
   if [[ -n "$used_pct" ]]; then
     local -i pct=${used_pct%%.*}
     local -i level=$(((pct * 8 + 50) / 100))
     ((level > 7)) && level=7
-    left+="${CTX_FG}${CTX_BAR[level + 1]}${pct}%${RESET}"
+    seg[ctx]="${CTX_FG}${CTX_BAR[level + 1]}${pct}%${RESET}"
   fi
 
-  # % of cache-touched tokens that were cheap reads, not fresh writes.
-  local -i cache_total=$((cache_read + cache_create + fresh_input))
-  if ((cache_total > 0)); then
-    local -i cache_pct=$(((cache_read * 100 + cache_total / 2) / cache_total))
-    left+="${CACHE_FG}↻${cache_pct}%${RESET}"
+  # Session-wide cache hit rate, or once the cache has expired, how many
+  # tokens the next message has to write to it again.
+  if [[ -n "$cache_hit" ]]; then
+    if [[ "$cache_warm" == true ]] && ((cache_expires > EPOCHSECONDS)); then
+      seg[cache]="${CACHE_FG}↻${cache_hit}%${RESET}"
+    else
+      seg[cache]="${COLD_FG}↻cold"
+      ((cache_recache > 0)) && seg[cache]+=" $(format_tokens $cache_recache)"
+      seg[cache]+=$RESET
+    fi
   fi
 
-  [[ -n "$cost" ]] && left+="${COST_FG}\$$(printf '%.2f' "$cost")${RESET}"
+  [[ -n "$cost" ]] && seg[cost]="${COST_FG}\$$(printf '%.2f' "$cost")${RESET}"
 
-  # --- right cluster: rate limit, model/effort (model flush against the edge)
+  # --- right cluster: rate limits, model/effort (model flush against the edge)
   local -a right=()
+  local -i rate
 
-  [[ -n "$five_hour" ]] && right+="${RATE_FG}⏱${five_hour%%.*}%${RESET}"
-
-  if [[ -n "$effort" ]]; then
-    right+="${MODEL_FG}${model} (${effort})${RESET}"
-  else
-    right+="${MODEL_FG}${model}${RESET}"
+  if [[ -n "$five_hour" ]]; then
+    rate=${five_hour%%.*}
+    local rate_seg="⏱${rate}%"
+    ((rate >= RATE_HIGH)) && rate_seg+=$(reset_suffix "$five_hour_reset")
+    right+="${RATE_FG}${rate_seg}${RESET}"
   fi
 
-  local left_joined="${(j: :)left}" right_joined="${(j: :)right}"
-  local -i left_len="${#$(strip_ansi "$left_joined")}"
-  local -i right_len="${#$(strip_ansi "$right_joined")}"
+  if [[ -n "$seven_day" ]]; then
+    rate=${seven_day%%.*}
+    ((rate >= RATE_HIGH)) &&
+      right+="${RATE_FG}7d ${rate}%$(reset_suffix "$seven_day_reset")${RESET}"
+  fi
 
-  local -i usable_cols=$((${COLUMNS:-80} - RIGHT_MARGIN))
-  local -i pad=$((usable_cols - left_len - right_len - 1))
-  ((pad < 1)) && pad=1
+  local model_seg="${MODEL_FG}${model}${effort:+ ($effort)}${RESET}"
+  [[ -n "$fast" ]] && model_seg="${FAST_FG}↯${RESET}${model_seg}"
+  right+=$model_seg
+
+  # --- join, dropping segments until it fits
+  local -i usable_cols=$((${COLUMNS:-80} - RIGHT_MARGIN)) left_len right_len pad
+  local right_joined="${(j: :)right}" left_joined key REPLY
+  visible_width "$right_joined"; right_len=$REPLY
+
+  local -a drops=($DROP_ORDER) left
+  while true; do
+    left=()
+    for key in $LEFT_ORDER; do
+      [[ -n "$seg[$key]" ]] && left+="$seg[$key]"
+    done
+    left_joined="${(j: :)left}"
+    visible_width "$left_joined"; left_len=$REPLY
+    pad=$((usable_cols - left_len - right_len))
+    ((pad >= 1 || ${#drops} == 0)) && break
+    seg[$drops[1]]=""
+    shift drops
+  done
+
+  # Still too wide: cut the path down to its last component.
+  if ((pad < 1)); then
+    seg[dir]=$(dir_segment "$cwd" 1)
+    left[1]=$seg[dir]
+    left_joined="${(j: :)left}"
+    visible_width "$left_joined"; left_len=$REPLY
+    pad=$((usable_cols - left_len - right_len))
+    ((pad < 1)) && pad=1
+  fi
 
   local pad_str
   printf -v pad_str '%*s' "$pad" ''
