@@ -64,7 +64,9 @@ antidote load "$HOME/.config/zsh/.zsh_plugins.txt"
 # Prompt
 # ---------------------------------------
 if [[ -n $AI_AGENT$CLAUDECODE$CURSOR_AGENT$GEMINI_CLI$OPENCODE  ]]; then
-    zstyle 'prompt:pure:git' show no
+    zstyle ':prompt:pure:git' show no
+else
+    source "$HOME/.config/zsh/plugins/jj-prompt.zsh"
 fi
 
 autoload -Uz promptinit && promptinit
